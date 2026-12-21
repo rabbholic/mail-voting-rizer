@@ -21,20 +21,51 @@
       --radius: 14px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
 
     body {
       background: linear-gradient(180deg, #eaf4ff 0%, #f8fbff 100%);
       color: var(--text);
       min-height: 100vh;
-      padding: 20px 14px 48px;
+      padding: 16px 12px 48px;
     }
 
-    .container { max-width: 680px; margin: 0 auto; }
+    .container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
 
-    .header { text-align: center; margin-bottom: 16px; }
-    .header h1 { font-size: 1.5rem; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; }
-    .header p { font-size: 0.92rem; color: var(--muted); margin-top: 6px; }
+    /* Banner tuyên ngôn đầu trang */
+    .top-banner {
+      background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+      color: #ffffff;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
+      letter-spacing: 0.01em;
+      word-wrap: break-word;
+    }
+
+    .header { text-align: center; margin-bottom: 14px; }
+    .header h1 { font-size: 1.45rem; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; }
+    .header p { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
 
     /* Nút làm mới dữ liệu */
     .refresh-row {
@@ -61,11 +92,11 @@
 
     .tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       background: #e2eeff;
       padding: 5px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .tab-btn {
       flex: 1;
@@ -73,11 +104,13 @@
       background: transparent;
       color: #334155;
       font-weight: 600;
-      font-size: 0.9rem;
-      padding: 10px 12px;
+      font-size: 0.88rem;
+      padding: 10px 8px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s ease;
+      text-align: center;
+      white-space: nowrap;
     }
     .tab-btn.active {
       background: var(--card);
@@ -87,27 +120,29 @@
 
     .stock-bar {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
       margin-bottom: 16px;
     }
     .stock-item {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 14px;
+      padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.88rem;
+      gap: 6px;
+      font-size: 0.85rem;
     }
     .stock-count {
       font-weight: 700;
       color: var(--primary);
       background: var(--primary-soft);
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.82rem;
+      flex-shrink: 0;
     }
     .stock-count.empty { color: var(--danger); background: var(--danger-bg); }
 
@@ -115,7 +150,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
       box-shadow: 0 6px 20px rgba(30, 64, 175, 0.05);
     }
 
@@ -126,6 +161,7 @@
     label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
     input, select, textarea {
       width: 100%;
+      max-width: 100%;
       padding: 10px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
@@ -160,7 +196,7 @@
     }
     .pin-toggle:hover { color: var(--primary); background: #eff6ff; }
 
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 
     .questions-box {
       background: #f8fbff;
@@ -169,7 +205,7 @@
       padding: 14px;
       margin-bottom: 16px;
     }
-    .questions-title { font-size: 0.9rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .questions-title { font-size: 0.9rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
     .hint-note {
       font-size: 0.82rem;
       color: #475569;
@@ -236,6 +272,7 @@
       font-size: 0.9rem;
       line-height: 1.45;
       display: none;
+      word-break: break-word;
     }
     .alert.show { display: block; }
     .alert.error { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
@@ -253,14 +290,21 @@
     }
     .result-header h3 { font-size: 1rem; color: #0f172a; }
     .mail-table-wrap {
+      width: 100%;
       overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: 10px;
       user-select: text;
       -webkit-user-select: text;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; word-break: break-all; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; table-layout: fixed; }
+    th, td {
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+    }
     th { background: #eff6ff; color: #1e40af; font-weight: 700; }
     tr:last-child td { border-bottom: none; }
 
@@ -274,21 +318,65 @@
       border-radius: 8px;
     }
 
+    /* Khu vực hướng dẫn lấy link Threads cuối trang */
+    .guide-card {
+      margin-top: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(30, 64, 175, 0.04);
+    }
+    .guide-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .guide-step {
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #334155;
+    }
+    .guide-step:last-child { margin-bottom: 0; }
+    .guide-step strong { color: #1d4ed8; }
+    .guide-img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      margin-top: 8px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
     @media (max-width: 520px) {
+      .top-banner { font-size: 0.96rem; padding: 12px 12px; }
       .row-2 { grid-template-columns: 1fr; }
-      .stock-bar { grid-template-columns: 1fr 1fr; }
-      .tab-btn { font-size: 0.84rem; padding: 9px 6px; }
+      .stock-bar { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .stock-item { font-size: 0.8rem; padding: 9px 10px; }
+      .tab-btn { font-size: 0.78rem; padding: 9px 4px; }
+      .card, .guide-card { padding: 14px; }
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- Banner đầu web -->
+    <div class="top-banner">
+      ĐÂY LÀ TÀI NGUYÊN CỦA RIZER CHỈ PHỤC VỤ VOTE CHO UPRIZE
+    </div>
+
     <div class="header">
       <h1>MAIL VOTING 2026 • RIZER</h1>
       <p>Hệ thống nhận tài khoản voting nhanh chóng &amp; báo lỗi tự động</p>
     </div>
 
-    <!-- Nút làm mới dữ liệu (thay cho bấm F5) -->
+    <!-- Nút làm mới dữ liệu -->
     <div class="refresh-row">
       <button class="btn-refresh" id="btnRefresh" onclick="initApp(true)">↻ Làm mới dữ liệu</button>
     </div>
@@ -331,8 +419,8 @@
         </div>
 
         <div class="form-group">
-          <label for="pubName">Tên / Biệt danh của bạn (để lưu lịch sử)</label>
-          <input type="text" id="pubName" placeholder="Ví dụ: Linh RIZER" />
+          <label for="pubName">Link trang cá nhân Threads (để lưu lịch sử)</label>
+          <input type="url" id="pubName" placeholder="Dán link Threads của bạn, ví dụ: https://www.threads.net/@ten_cua_ban" />
         </div>
 
         <div class="questions-box">
@@ -433,8 +521,8 @@
           <table>
             <thead>
               <tr>
-                <th style="width:46px;">#</th>
-                <th>Mail</th>
+                <th style="width:40px;">#</th>
+                <th style="width:55%;">Mail</th>
                 <th>Mật khẩu</th>
               </tr>
             </thead>
@@ -444,11 +532,27 @@
         <div class="note-warning" id="resultNote" style="display:none;"></div>
       </div>
     </div>
+
+    <!-- HƯỚNG DẪN LẤY LINK THREADS -->
+    <div class="guide-card">
+      <div class="guide-title">📌 Hướng dẫn cách lấy link Threads</div>
+      <div class="guide-step">
+        <strong>Bước 1:</strong> Mở ứng dụng Threads và bấm vào <strong>trang cá nhân</strong> của bạn.
+      </div>
+      <div class="guide-step">
+        <strong>Bước 2:</strong> Chọn vào ô biểu tượng chia sẻ như hình bên dưới (hình 1):
+        <img class="guide-img" src="step1.png" alt="Bước 2: Chọn ô biểu tượng chia sẻ trên trang cá nhân Threads" />
+      </div>
+      <div class="guide-step">
+        <strong>Bước 3:</strong> Bấm vào <strong>“Sao chép liên kết”</strong> để lấy link (hình 2), sau đó quay lại dán vào ô <em>Link trang cá nhân Threads</em> ở trên:
+        <img class="guide-img" src="step2.png" alt="Bước 3: Bấm Sao chép liên kết" />
+      </div>
+    </div>
   </div>
 
   <script>
     // DÁN LINK WEB APP (DEPLOY TỪ APPS SCRIPT) VÀO ĐÂY:
-    const API_URL = 'https://script.google.com/macros/s/AKfycbzmzEUpWzJ3bfYixFk5vGYS0XuUIFH8vnppfk83pWywyGPEs1bQ9xEUPwV0ErCxQdF_/exec';
+    const API_URL = 'DÁN_LINK_WEB_APP_CỦA_BÀ_VÀO_ĐÂY';
 
     let lastIssuedItems = [];
     let lastPoolName = 'mail';
@@ -462,7 +566,6 @@
       });
     });
 
-    // Hiện / ẩn mã PIN
     function togglePinVisibility() {
       const input = document.getElementById('vipPin');
       const btn = document.getElementById('togglePinBtn');
@@ -477,7 +580,7 @@
       }
     }
 
-    // Mã định danh cố định từ 4 thông số bất biến (không bị đổi giữa tab thường & ẩn danh)
+    // Mã định danh cố định từ 4 thông số bất biến
     function getClientId() {
       const raw = [
         navigator.userAgent || '',
