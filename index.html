@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ thống phát Mail Voting - RIZER</title>
+  <style>
+    :root {
+      --bg: #f4f9ff;
+      --card: #ffffff;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: #e0f2fe;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dbeafe;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+    body {
+      background: linear-gradient(180deg, #eaf4ff 0%, #f8fbff 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .header h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+    .header p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Pill Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      background: #e2eeff;
+      padding: 5px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #334155;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.18);
+    }
+
+    /* Stock Badges */
+    .stock-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stock-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+    .stock-count {
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+    .stock-count.empty {
+      color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(30, 64, 175, 0.05);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .form-group { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+    textarea { min-height: 110px; resize: vertical; }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .questions-box {
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .questions-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 12px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-outline {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bae6fd;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: #bae6fd; }
+
+    .alert {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      display: none;
+    }
+    .alert.show { display: block; }
+    .alert.error { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+    .alert.success { background: var(--success-bg); color: var(--success); border: 1px solid #bbf7d0; }
+
+    /* Result Table */
+    .result-box {
+      margin-top: 18px;
+      display: none;
+    }
+    .result-box.show { display: block; }
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .result-header h3 { font-size: 1rem; color: #0f172a; }
+    .mail-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th, td {
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      word-break: break-all;
+    }
+    th {
+      background: #eff6ff;
+      color: #1e40af;
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+    .copy-mini {
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-mini:hover { background: #eff6ff; border-color: var(--primary); color: var(--primary); }
+
+    .note-warning {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #b45309;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .row-2 { grid-template-columns: 1fr; }
+      .stock-bar { grid-template-columns: 1fr 1fr; }
+      .tab-btn { font-size: 0.84rem; padding: 9px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>MAIL VOTING 2026 • RIZER</h1>
+      <p>Hệ thống nhận tài khoản voting nhanh chóng &amp; báo lỗi tự động</p>
+    </div>
+
+    <!-- Thanh trạng thái số lượng còn trống -->
+    <div class="stock-bar" id="stockBar">
+      <div class="stock-item"><span>Mail 24h</span><span class="stock-count" id="st-24h">...</span></div>
+      <div class="stock-item"><span>Mail 1 lần</span><span class="stock-count" id="st-1lan">...</span></div>
+      <div class="stock-item"><span>Mail VV (VIP)</span><span class="stock-count" id="st-vv">...</span></div>
+      <div class="stock-item"><span>Mail 7 ngày (VIP)</span><span class="stock-count" id="st-7ngay">...</span></div>
+    </div>
+
+    <!-- Horizontal Pill Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="public">Nhận Mail Đại Trà</button>
+      <button class="tab-btn" data-tab="vip">Khu Vực VIP</button>
+      <button class="tab-btn" data-tab="report">Báo Lỗi Mail</button>
+    </div>
+
+    <div class="card">
+      <!-- TAB 1: ĐẠI TRÀ -->
+      <div class="tab-panel active" id="tab-public">
+        <div class="row-2">
+          <div class="form-group">
+            <label for="pubPool">Loại mail</label>
+            <select id="pubPool">
+              <option value="Mail 24h">Mail 24h</option>
+              <option value="Mail 1 lần">Mail 1 lần</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pubQty">Số lượng cần lấy</label>
+            <select id="pubQty">
+              <option value="1">1 mail</option>
+              <option value="5">5 mail</option>
+              <option value="10" selected>10 mail</option>
+              <option value="20">20 mail</option>
+              <option value="30">30 mail</option>
+              <option value="50">50 mail</option>
+              <option value="100">100 mail</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="pubName">Tên / Biệt danh của bạn (để lưu lịch sử)</label>
+          <input type="text" id="pubName" placeholder="Ví dụ: Linh RIZER" />
+        </div>
+
+        <div class="questions-box">
+          <div class="questions-title">Trả lời 3 câu hỏi xác minh</div>
+          <div id="questionsContainer">
+            <p style="font-size:0.86rem;color:#64748b;">Đang tải câu hỏi...</p>
+          </div>
+        </div>
+
+        <button class="btn" id="btnGetPublic" onclick="getPublicMail()">Lấy Mail Vote</button>
+        <div class="alert" id="pubAlert"></div>
+      </div>
+
+      <!-- TAB 2: VIP -->
+      <div class="tab-panel" id="tab-vip">
+        <div class="row-2">
+          <div class="form-group">
+            <label for="vipZalo">Tên Zalo</label>
+            <input type="text" id="vipZalo" placeholder="Nhập chính xác Tên Zalo" />
+          </div>
+          <div class="form-group">
+            <label for="vipPin">Mã PIN</label>
+            <input type="password" id="vipPin" inputmode="numeric" placeholder="Nhập mã PIN" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="vipPool">Loại mail VIP</label>
+            <select id="vipPool">
+              <option value="Mail VV">Mail VV</option>
+              <option value="Mail 7 ngày">Mail 7 ngày</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="vipQty">Số lượng cần lấy</label>
+            <input type="number" id="vipQty" min="1" max="100" value="10" />
+          </div>
+        </div>
+
+        <button class="btn" id="btnGetVip" onclick="getVipMail()">Nhận Mail VIP</button>
+        <div class="alert" id="vipAlert"></div>
+      </div>
+
+      <!-- TAB 3: BÁO LỖI -->
+      <div class="tab-panel" id="tab-report">
+        <div class="row-2">
+          <div class="form-group">
+            <label for="errPool">Loại mail bị lỗi</label>
+            <select id="errPool">
+              <option value="Mail 24h">Mail 24h</option>
+              <option value="Mail 1 lần">Mail 1 lần</option>
+              <option value="Mail VV">Mail VV</option>
+              <option value="Mail 7 ngày">Mail 7 ngày</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="errReason">Lý do lỗi</label>
+            <select id="errReason">
+              <option value="Sai mật khẩu">Sai mật khẩu</option>
+              <option value="Bắt xác minh SĐT / Captcha">Bắt xác minh SĐT / Captcha</option>
+              <option value="Tài khoản bị khóa">Tài khoản bị khóa</option>
+              <option value="Đã được vote trước đó">Đã được vote trước đó</option>
+              <option value="Lỗi khác">Lỗi khác</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="errEmails">Danh sách mail lỗi (mỗi dòng 1 mail)</label>
+          <textarea id="errEmails" placeholder="email1@domain.com&#10;email2@domain.com"></textarea>
+        </div>
+
+        <button class="btn" id="btnReport" onclick="reportError()">Gửi Báo Lỗi</button>
+        <div class="alert" id="errAlert"></div>
+      </div>
+
+      <!-- KHU VỰC HIỂN THỊ KẾT QUẢ MAIL + MẬT KHẨU -->
+      <div class="result-box" id="resultBox">
+        <div class="result-header">
+          <h3 id="resultTitle">Danh sách mail của bạn</h3>
+          <button class="btn-outline" onclick="copyAllMails()">Copy tất cả (mail | pass)</button>
+        </div>
+        <div class="mail-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Mail</th>
+                <th>Mật khẩu</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="resultBody"></tbody>
+          </table>
+        </div>
+        <div class="note-warning" id="resultNote" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // DÁN LINK WEB APP (DEPLOY TỪ APPS SCRIPT) VÀO ĐÂY:
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxn9amX3NkIYmClRu_2Xx6JIMJQ4kcWez6fJMC3coCViKTFjCLSd2BJpNeJTVU6AtBk/exec';
+
+    let lastIssuedItems = [];
+
+    // Chuyển tab
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Tạo định danh phiên chạy ngầm (không hiển thị ra giao diện)
+    function getClientId() {
+      let saved = localStorage.getItem('_rz_sid');
+      if (saved) return saved;
+      const raw = [
+        navigator.userAgent || '',
+        screen.width + 'x' + screen.height,
+        Intl.DateTimeFormat().resolvedOptions().timeZone || '',
+        navigator.language || '',
+        (navigator.hardwareConcurrency || 0)
+      ].join('|');
+      let hash = 0;
+      for (let i = 0; i < raw.length; i++) {
+        hash = ((hash << 5) - hash) + raw.charCodeAt(i);
+        hash |= 0;
+      }
+      const id = 'R' + Math.abs(hash).toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
+      localStorage.setItem('_rz_sid', id);
+      return id;
+    }
+
+    // Cập nhật hiển thị tồn kho
+    function renderStock(stock) {
+      if (!stock) return;
+      const set = (elId, val) => {
+        const el = document.getElementById(elId);
+        el.textContent = val;
+        el.classList.toggle('empty', Number(val) <= 0);
+      };
+      set('st-24h', stock['Mail 24h'] ?? 0);
+      set('st-1lan', stock['Mail 1 lần'] ?? 0);
+      set('st-vv', stock['Mail VV'] ?? 0);
+      set('st-7ngay', stock['Mail 7 ngày'] ?? 0);
+    }
+
+    // Tải câu hỏi + tồn kho ban đầu
+    async function initApp() {
+      if (!API_URL || API_URL.includes('DÁN_LINK')) {
+        document.getElementById('questionsContainer').innerHTML =
+          '<p style="font-size:0.86rem;color:#dc2626;">Chưa cấu hình API_URL trong file index.html.</p>';
+        return;
+      }
+      try {
+        const res = await fetch(API_URL + '?action=init');
+        const data = await res.json();
+        if (data.ok) {
+          renderStock(data.stock);
+          const qWrap = document.getElementById('questionsContainer');
+          if (data.questions && data.questions.length > 0) {
+            qWrap.innerHTML = data.questions.map((q, idx) => `
+              <div class="form-group">
+                <label for="ans-${idx}">Câu ${idx + 1}: ${escapeHtml(q)}</label>
+                <input type="text" id="ans-${idx}" placeholder="Nhập câu trả lời..." />
+              </div>
+            `).join('');
+          } else {
+            qWrap.innerHTML = '<p style="font-size:0.86rem;color:#64748b;">Hiện chưa có câu hỏi nào.</p>';
+          }
+        }
+      } catch (e) {
+        document.getElementById('questionsContainer').innerHTML =
+          '<p style="font-size:0.86rem;color:#dc2626;">Không tải được dữ liệu. Vui lòng tải lại trang.</p>';
+      }
+    }
+
+    function showAlert(id, type, msg) {
+      const el = document.getElementById(id);
+      el.className = 'alert show ' + type;
+      el.textContent = msg;
+    }
+
+    function renderResults(items, poolName, note) {
+      lastIssuedItems = items || [];
+      const box = document.getElementById('resultBox');
+      const body = document.getElementById('resultBody');
+      const noteEl = document.getElementById('resultNote');
+
+      document.getElementById('resultTitle').textContent = `Đã nhận ${items.length} mail (${poolName})`;
+      body.innerHTML = items.map((item, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${escapeHtml(item.email)}</td>
+          <td>${escapeHtml(item.password)}</td>
+          <td><button class="copy-mini" onclick="copyText('${escapeJs(item.email)} | ${escapeJs(item.password)}', this)">Copy</button></td>
+        </tr>
+      `).join('');
+
+      if (note) {
+        noteEl.style.display = 'block';
+        noteEl.textContent = note;
+      } else {
+        noteEl.style.display = 'none';
+      }
+      box.classList.add('show');
+    }
+
+    async function postApi(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    async function getPublicMail() {
+      const btn = document.getElementById('btnGetPublic');
+      const inputs = document.querySelectorAll('#questionsContainer input');
+      const answers = Array.from(inputs).map(i => i.value.trim());
+
+      btn.disabled = true;
+      btn.textContent = 'Đang xử lý...';
+      document.getElementById('pubAlert').classList.remove('show');
+
+      try {
+        const data = await postApi({
+          action: 'get_public_mail',
+          pool: document.getElementById('pubPool').value,
+          quantity: Number(document.getElementById('pubQty').value),
+          receiverName: document.getElementById('pubName').value.trim(),
+          answers,
+          fp: getClientId()
+        });
+
+        if (data.ok) {
+          renderStock(data.stock);
+          renderResults(data.items, data.pool, data.note);
+          showAlert('pubAlert', 'success', 'Lấy mail thành công! Vui lòng lưu lại danh sách bên dưới.');
+        } else {
+          showAlert('pubAlert', 'error', data.message || 'Không thể lấy mail lúc này.');
+        }
+      } catch (e) {
+        showAlert('pubAlert', 'error', 'Kết nối bị gián đoạn, vui lòng thử lại.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Lấy Mail Vote';
+      }
+    }
+
+    async function getVipMail() {
+      const btn = document.getElementById('btnGetVip');
+      btn.disabled = true;
+      btn.textContent = 'Đang xác thực...';
+      document.getElementById('vipAlert').classList.remove('show');
+
+      try {
+        const data = await postApi({
+          action: 'get_vip_mail',
+          pool: document.getElementById('vipPool').value,
+          quantity: Number(document.getElementById('vipQty').value),
+          zaloName: document.getElementById('vipZalo').value.trim(),
+          pin: document.getElementById('vipPin').value.trim(),
+          fp: getClientId()
+        });
+
+        if (data.ok) {
+          renderStock(data.stock);
+          renderResults(data.items, data.pool, data.note);
+          const qText = (data.quotaLeft !== undefined) ? ` Hạn mức còn lại: ${data.quotaLeft}.` : '';
+          showAlert('vipAlert', 'success', 'Lấy mail VIP thành công!' + qText);
+        } else {
+          showAlert('vipAlert', 'error', data.message || 'Không thể xác thực VIP.');
+        }
+      } catch (e) {
+        showAlert('vipAlert', 'error', 'Kết nối bị gián đoạn, vui lòng thử lại.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Nhận Mail VIP';
+      }
+    }
+
+    async function reportError() {
+      const btn = document.getElementById('btnReport');
+      btn.disabled = true;
+      btn.textContent = 'Đang gửi...';
+      document.getElementById('errAlert').classList.remove('show');
+
+      try {
+        const data = await postApi({
+          action: 'report_error',
+          pool: document.getElementById('errPool').value,
+          reason: document.getElementById('errReason').value,
+          emails: document.getElementById('errEmails').value,
+          fp: getClientId()
+        });
+
+        if (data.ok) {
+          showAlert('errAlert', 'success', data.message);
+          document.getElementById('errEmails').value = '';
+        } else {
+          showAlert('errAlert', 'error', data.message || 'Không thể gửi báo lỗi.');
+        }
+      } catch (e) {
+        showAlert('errAlert', 'error', 'Kết nối bị gián đoạn, vui lòng thử lại.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Gửi Báo Lỗi';
+      }
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Đã copy';
+        setTimeout(() => { btn.textContent = old; }, 1200);
+      });
+    }
+
+    function copyAllMails() {
+      if (!lastIssuedItems.length) return;
+      const text = lastIssuedItems.map(i => `${i.email} | ${i.password}`).join('\n');
+      navigator.clipboard.writeText(text).then(() => {
+        alert(`Đã copy toàn bộ ${lastIssuedItems.length} mail!`);
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+    function escapeJs(s) {
+      return String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
