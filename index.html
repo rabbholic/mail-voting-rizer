@@ -436,25 +436,38 @@
       });
     });
 
-    // Tạo định danh phiên chạy ngầm (không hiển thị ra giao diện)
+    // Tạo mã định danh cố định từ thông số thiết bị (không đổi dù mở ẩn danh hay xóa dữ liệu)
     function getClientId() {
-      let saved = localStorage.getItem('_rz_sid');
-      if (saved) return saved;
+      let canvasData = '';
+      try {
+        const c = document.createElement('canvas');
+        const ctx = c.getContext('2d');
+        ctx.textBaseline = 'top';
+        ctx.font = '14px Arial';
+        ctx.fillStyle = '#3b82f6';
+        ctx.fillText('RIZER-2026-ID', 2, 2);
+        canvasData = c.toDataURL();
+      } catch (e) {}
+
       const raw = [
         navigator.userAgent || '',
-        screen.width + 'x' + screen.height,
+        navigator.platform || '',
+        screen.width + 'x' + screen.height + 'x' + (screen.colorDepth || 0),
         Intl.DateTimeFormat().resolvedOptions().timeZone || '',
         navigator.language || '',
-        (navigator.hardwareConcurrency || 0)
+        navigator.hardwareConcurrency || 0,
+        navigator.deviceMemory || 0,
+        canvasData.slice(-80)
       ].join('|');
-      let hash = 0;
+
+      let hash1 = 0, hash2 = 5381;
       for (let i = 0; i < raw.length; i++) {
-        hash = ((hash << 5) - hash) + raw.charCodeAt(i);
-        hash |= 0;
+        const ch = raw.charCodeAt(i);
+        hash1 = ((hash1 << 5) - hash1) + ch;
+        hash1 |= 0;
+        hash2 = ((hash2 * 33) ^ ch) >>> 0;
       }
-      const id = 'R' + Math.abs(hash).toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
-      localStorage.setItem('_rz_sid', id);
-      return id;
+      return 'R' + Math.abs(hash1).toString(36).toUpperCase() + hash2.toString(36).toUpperCase();
     }
 
     // Cập nhật hiển thị tồn kho
