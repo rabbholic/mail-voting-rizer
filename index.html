@@ -30,28 +30,35 @@
       padding: 20px 14px 48px;
     }
 
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-    }
+    .container { max-width: 680px; margin: 0 auto; }
 
-    .header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-    .header h1 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: #0f172a;
-      letter-spacing: -0.02em;
-    }
-    .header p {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-top: 6px;
-    }
+    .header { text-align: center; margin-bottom: 16px; }
+    .header h1 { font-size: 1.5rem; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; }
+    .header p { font-size: 0.92rem; color: var(--muted); margin-top: 6px; }
 
-    /* Pill Tabs */
+    /* Nút làm mới dữ liệu */
+    .refresh-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 8px;
+    }
+    .btn-refresh {
+      background: var(--card);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .btn-refresh:hover { background: var(--primary-soft); border-color: #93c5fd; }
+    .btn-refresh:disabled { opacity: 0.6; cursor: not-allowed; }
+
     .tabs {
       display: flex;
       gap: 8px;
@@ -78,7 +85,6 @@
       box-shadow: 0 2px 8px rgba(59, 130, 246, 0.18);
     }
 
-    /* Stock Badges */
     .stock-bar {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -103,10 +109,7 @@
       border-radius: 999px;
       font-size: 0.82rem;
     }
-    .stock-count.empty {
-      color: var(--danger);
-      background: var(--danger-bg);
-    }
+    .stock-count.empty { color: var(--danger); background: var(--danger-bg); }
 
     .card {
       background: var(--card);
@@ -120,13 +123,7 @@
     .tab-panel.active { display: block; }
 
     .form-group { margin-bottom: 14px; }
-    label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #334155;
-    }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
     input, select, textarea {
       width: 100%;
       padding: 10px 12px;
@@ -144,11 +141,26 @@
     }
     textarea { min-height: 110px; resize: vertical; }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+    /* Ô mật khẩu / Mã PIN có nút con mắt */
+    .pin-wrap { position: relative; }
+    .pin-wrap input { padding-right: 42px; }
+    .pin-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: #64748b;
+      cursor: pointer;
+      font-size: 1.05rem;
+      padding: 4px 6px;
+      border-radius: 6px;
+      line-height: 1;
     }
+    .pin-toggle:hover { color: var(--primary); background: #eff6ff; }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     .questions-box {
       background: #f8fbff;
@@ -157,11 +169,26 @@
       padding: 14px;
       margin-bottom: 16px;
     }
-    .questions-title {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 10px;
+    .questions-title { font-size: 0.9rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .hint-note {
+      font-size: 0.82rem;
+      color: #475569;
+      background: #eff6ff;
+      border-left: 3px solid var(--primary);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .vip-note {
+      font-size: 0.84rem;
+      color: #1e40af;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      line-height: 1.45;
     }
 
     .btn {
@@ -179,6 +206,11 @@
     .btn:hover { background: var(--primary-hover); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
+    .result-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .btn-outline {
       background: var(--primary-soft);
       color: var(--primary);
@@ -190,6 +222,12 @@
       cursor: pointer;
     }
     .btn-outline:hover { background: #bae6fd; }
+    .btn-txt {
+      background: #f0fdf4;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+    }
+    .btn-txt:hover { background: #dcfce7; }
 
     .alert {
       margin-top: 14px;
@@ -203,11 +241,7 @@
     .alert.error { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
     .alert.success { background: var(--success-bg); color: var(--success); border: 1px solid #bbf7d0; }
 
-    /* Result Table */
-    .result-box {
-      margin-top: 18px;
-      display: none;
-    }
+    .result-box { margin-top: 18px; display: none; }
     .result-box.show { display: block; }
     .result-header {
       display: flex;
@@ -222,35 +256,13 @@
       overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: 10px;
+      user-select: text;
+      -webkit-user-select: text;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
-    }
-    th, td {
-      padding: 9px 10px;
-      text-align: left;
-      border-bottom: 1px solid #e2e8f0;
-      word-break: break-all;
-    }
-    th {
-      background: #eff6ff;
-      color: #1e40af;
-      font-weight: 700;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; word-break: break-all; }
+    th { background: #eff6ff; color: #1e40af; font-weight: 700; }
     tr:last-child td { border-bottom: none; }
-    .copy-mini {
-      padding: 4px 8px;
-      font-size: 0.78rem;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: #334155;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .copy-mini:hover { background: #eff6ff; border-color: var(--primary); color: var(--primary); }
 
     .note-warning {
       margin-top: 10px;
@@ -276,7 +288,11 @@
       <p>Hệ thống nhận tài khoản voting nhanh chóng &amp; báo lỗi tự động</p>
     </div>
 
-    <!-- Thanh trạng thái số lượng còn trống -->
+    <!-- Nút làm mới dữ liệu (thay cho bấm F5) -->
+    <div class="refresh-row">
+      <button class="btn-refresh" id="btnRefresh" onclick="initApp(true)">↻ Làm mới dữ liệu</button>
+    </div>
+
     <div class="stock-bar" id="stockBar">
       <div class="stock-item"><span>Mail 24h</span><span class="stock-count" id="st-24h">...</span></div>
       <div class="stock-item"><span>Mail 1 lần</span><span class="stock-count" id="st-1lan">...</span></div>
@@ -284,7 +300,6 @@
       <div class="stock-item"><span>Mail 7 ngày (VIP)</span><span class="stock-count" id="st-7ngay">...</span></div>
     </div>
 
-    <!-- Horizontal Pill Tabs -->
     <div class="tabs">
       <button class="tab-btn active" data-tab="public">Nhận Mail Đại Trà</button>
       <button class="tab-btn" data-tab="vip">Khu Vực VIP</button>
@@ -305,9 +320,8 @@
           <div class="form-group">
             <label for="pubQty">Số lượng cần lấy</label>
             <select id="pubQty">
-              <option value="1">1 mail</option>
-              <option value="5">5 mail</option>
-              <option value="10" selected>10 mail</option>
+              <option value="5" selected>5 mail</option>
+              <option value="10">10 mail</option>
               <option value="20">20 mail</option>
               <option value="30">30 mail</option>
               <option value="50">50 mail</option>
@@ -323,6 +337,9 @@
 
         <div class="questions-box">
           <div class="questions-title">Trả lời 3 câu hỏi xác minh</div>
+          <div class="hint-note">
+            <strong>Lưu ý:</strong> Trả lời <strong>ngắn gọn</strong>, nghệ danh <strong>viết IN HOA hết</strong>, viết tên <strong>đúng ngữ pháp Tiếng Việt</strong> để hệ thống xác nhận đúng nhé.
+          </div>
           <div id="questionsContainer">
             <p style="font-size:0.86rem;color:#64748b;">Đang tải câu hỏi...</p>
           </div>
@@ -334,6 +351,10 @@
 
       <!-- TAB 2: VIP -->
       <div class="tab-panel" id="tab-vip">
+        <div class="vip-note">
+          <strong>Lưu ý:</strong> Đây là <strong>khu vực dành riêng cho người đã đăng ký với admin từ trước</strong>. Nếu chưa có tài khoản VIP hoặc quên Mã PIN, vui lòng liên hệ admin để được hỗ trợ.
+        </div>
+
         <div class="row-2">
           <div class="form-group">
             <label for="vipZalo">Tên Zalo</label>
@@ -341,7 +362,10 @@
           </div>
           <div class="form-group">
             <label for="vipPin">Mã PIN</label>
-            <input type="password" id="vipPin" inputmode="numeric" placeholder="Nhập mã PIN" />
+            <div class="pin-wrap">
+              <input type="password" id="vipPin" inputmode="numeric" placeholder="Nhập mã PIN" />
+              <button type="button" class="pin-toggle" id="togglePinBtn" onclick="togglePinVisibility()" title="Hiện / ẩn mã PIN">👁</button>
+            </div>
           </div>
         </div>
 
@@ -396,20 +420,22 @@
         <div class="alert" id="errAlert"></div>
       </div>
 
-      <!-- KHU VỰC HIỂN THỊ KẾT QUẢ MAIL + MẬT KHẨU -->
+      <!-- KẾT QUẢ MAIL -->
       <div class="result-box" id="resultBox">
         <div class="result-header">
           <h3 id="resultTitle">Danh sách mail của bạn</h3>
-          <button class="btn-outline" onclick="copyAllMails()">Copy tất cả (mail | pass)</button>
+          <div class="result-actions">
+            <button class="btn-outline" onclick="copyAllMails()">Copy tất cả</button>
+            <button class="btn-outline btn-txt" onclick="downloadMailsTxt()">Tải file .txt</button>
+          </div>
         </div>
         <div class="mail-table-wrap">
           <table>
             <thead>
               <tr>
-                <th>#</th>
+                <th style="width:46px;">#</th>
                 <th>Mail</th>
                 <th>Mật khẩu</th>
-                <th></th>
               </tr>
             </thead>
             <tbody id="resultBody"></tbody>
@@ -422,11 +448,11 @@
 
   <script>
     // DÁN LINK WEB APP (DEPLOY TỪ APPS SCRIPT) VÀO ĐÂY:
-    const API_URL = 'https://script.google.com/macros/s/AKfycbzmzEUpWzJ3bfYixFk5vGYS0XuUIFH8vnppfk83pWywyGPEs1bQ9xEUPwV0ErCxQdF_/exec';
+    const API_URL = 'DÁN_LINK_WEB_APP_CỦA_BÀ_VÀO_ĐÂY';
 
     let lastIssuedItems = [];
+    let lastPoolName = 'mail';
 
-    // Chuyển tab
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -436,16 +462,28 @@
       });
     });
 
-    // Tạo mã định danh cố định từ thông số phần cứng (tab thường & ẩn danh giống hệt nhau 100%)
+    // Hiện / ẩn mã PIN
+    function togglePinVisibility() {
+      const input = document.getElementById('vipPin');
+      const btn = document.getElementById('togglePinBtn');
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+        btn.title = 'Ẩn mã PIN';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁';
+        btn.title = 'Hiện mã PIN';
+      }
+    }
+
+    // Mã định danh cố định từ 4 thông số bất biến (không bị đổi giữa tab thường & ẩn danh)
     function getClientId() {
       const raw = [
         navigator.userAgent || '',
         navigator.platform || '',
         screen.width + 'x' + screen.height + 'x' + (screen.colorDepth || 0),
-        Intl.DateTimeFormat().resolvedOptions().timeZone || '',
-        navigator.language || '',
-        navigator.hardwareConcurrency || 0,
-        navigator.deviceMemory || 0
+        Intl.DateTimeFormat().resolvedOptions().timeZone || ''
       ].join('|');
 
       let hash1 = 0, hash2 = 5381;
@@ -458,7 +496,6 @@
       return 'R' + Math.abs(hash1).toString(36).toUpperCase() + hash2.toString(36).toUpperCase();
     }
 
-    // Cập nhật hiển thị tồn kho
     function renderStock(stock) {
       if (!stock) return;
       const set = (elId, val) => {
@@ -472,15 +509,21 @@
       set('st-7ngay', stock['Mail 7 ngày'] ?? 0);
     }
 
-    // Tải câu hỏi + tồn kho ban đầu
-    async function initApp() {
+    async function initApp(isManualRefresh = false) {
+      const btnRefresh = document.getElementById('btnRefresh');
       if (!API_URL || API_URL.includes('DÁN_LINK')) {
         document.getElementById('questionsContainer').innerHTML =
           '<p style="font-size:0.86rem;color:#dc2626;">Chưa cấu hình API_URL trong file index.html.</p>';
         return;
       }
+
+      if (isManualRefresh && btnRefresh) {
+        btnRefresh.disabled = true;
+        btnRefresh.textContent = 'Đang làm mới...';
+      }
+
       try {
-        const res = await fetch(API_URL + '?action=init');
+        const res = await fetch(API_URL + '?action=init&t=' + Date.now());
         const data = await res.json();
         if (data.ok) {
           renderStock(data.stock);
@@ -498,7 +541,12 @@
         }
       } catch (e) {
         document.getElementById('questionsContainer').innerHTML =
-          '<p style="font-size:0.86rem;color:#dc2626;">Không tải được dữ liệu. Vui lòng tải lại trang.</p>';
+          '<p style="font-size:0.86rem;color:#dc2626;">Không tải được dữ liệu. Vui lòng bấm "Làm mới dữ liệu".</p>';
+      } finally {
+        if (isManualRefresh && btnRefresh) {
+          btnRefresh.disabled = false;
+          btnRefresh.textContent = '↻ Làm mới dữ liệu';
+        }
       }
     }
 
@@ -510,6 +558,7 @@
 
     function renderResults(items, poolName, note) {
       lastIssuedItems = items || [];
+      lastPoolName = poolName || 'mail';
       const box = document.getElementById('resultBox');
       const body = document.getElementById('resultBody');
       const noteEl = document.getElementById('resultNote');
@@ -520,7 +569,6 @@
           <td>${idx + 1}</td>
           <td>${escapeHtml(item.email)}</td>
           <td>${escapeHtml(item.password)}</td>
-          <td><button class="copy-mini" onclick="copyText('${escapeJs(item.email)} | ${escapeJs(item.password)}', this)">Copy</button></td>
         </tr>
       `).join('');
 
@@ -637,14 +685,6 @@
       }
     }
 
-    function copyText(text, btn) {
-      navigator.clipboard.writeText(text).then(() => {
-        const old = btn.textContent;
-        btn.textContent = 'Đã copy';
-        setTimeout(() => { btn.textContent = old; }, 1200);
-      });
-    }
-
     function copyAllMails() {
       if (!lastIssuedItems.length) return;
       const text = lastIssuedItems.map(i => `${i.email} | ${i.password}`).join('\n');
@@ -653,13 +693,25 @@
       });
     }
 
+    function downloadMailsTxt() {
+      if (!lastIssuedItems.length) return;
+      const text = lastIssuedItems.map(i => `${i.email} | ${i.password}`).join('\n');
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safePool = lastPoolName.replace(/\s+/g, '_').toLowerCase();
+      a.href = url;
+      a.download = `${safePool}_${lastIssuedItems.length}_mail.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
-    }
-    function escapeJs(s) {
-      return String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
 
     initApp();
