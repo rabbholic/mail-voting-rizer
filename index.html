@@ -436,19 +436,8 @@
       });
     });
 
-    // Tạo mã định danh cố định từ thông số thiết bị (không đổi dù mở ẩn danh hay xóa dữ liệu)
+    // Tạo mã định danh cố định từ thông số phần cứng (tab thường & ẩn danh giống hệt nhau 100%)
     function getClientId() {
-      let canvasData = '';
-      try {
-        const c = document.createElement('canvas');
-        const ctx = c.getContext('2d');
-        ctx.textBaseline = 'top';
-        ctx.font = '14px Arial';
-        ctx.fillStyle = '#3b82f6';
-        ctx.fillText('RIZER-2026-ID', 2, 2);
-        canvasData = c.toDataURL();
-      } catch (e) {}
-
       const raw = [
         navigator.userAgent || '',
         navigator.platform || '',
@@ -456,8 +445,7 @@
         Intl.DateTimeFormat().resolvedOptions().timeZone || '',
         navigator.language || '',
         navigator.hardwareConcurrency || 0,
-        navigator.deviceMemory || 0,
-        canvasData.slice(-80)
+        navigator.deviceMemory || 0
       ].join('|');
 
       let hash1 = 0, hash2 = 5381;
