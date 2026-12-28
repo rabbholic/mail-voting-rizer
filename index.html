@@ -103,7 +103,7 @@
     .tabs { display: flex; gap: 6px; background: #e2eeff; padding: 5px; border-radius: 999px; margin-bottom: 14px; }
     .tab-btn {
       flex: 1; border: none; background: transparent; color: #334155; font-weight: 600;
-      font-size: 0.9rem; padding: 10px; border-radius: 999px; cursor: pointer;
+      font-size: 0.88rem; padding: 10px 6px; border-radius: 999px; cursor: pointer;
     }
     .tab-btn.active { background: var(--card); color: var(--primary); box-shadow: 0 2px 8px rgba(59, 130, 246, 0.18); }
 
@@ -111,17 +111,20 @@
     .tab-panel.active { display: block; }
 
     .result-box { margin-top: 18px; display: none; }
-    .result-box.show { display: block; }
+    .result-box.show { display: block !important; }
     .result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
-    .result-actions { display: flex; gap: 8px; }
+    .result-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn-outline { background: var(--primary-soft); color: var(--primary); border: 1px solid #bae6fd; padding: 7px 12px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; cursor: pointer; }
     .btn-txt { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
 
     .mail-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; table-layout: fixed; }
-    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; word-break: break-all; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; table-layout: fixed; }
+    th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid #e2e8f0; word-break: break-all; }
     th { background: #eff6ff; color: #1e40af; font-weight: 700; }
     tr:last-child td { border-bottom: none; }
+
+    .hist-meta { font-size: 0.74rem; color: var(--muted); display: block; margin-top: 2px; }
+    .hist-empty { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 18px 10px; }
 
     .note-warning { margin-top: 10px; font-size: 0.85rem; color: #b45309; background: #fffbeb; border: 1px solid #fde68a; padding: 8px 12px; border-radius: 8px; }
 
@@ -215,7 +218,7 @@
       </div>
     </div>
 
-    <!-- MÀN HÌNH 2: LẤY MAIL & BÁO LỖI -->
+    <!-- MÀN HÌNH 2: LẤY MAIL, LỊCH SỬ & BÁO LỖI -->
     <div id="appScreen" class="hidden">
       <div class="user-bar">
         <div>
@@ -239,10 +242,12 @@
 
       <div class="tabs">
         <button class="tab-btn active" data-tab="get">Nhận Mail</button>
-        <button class="tab-btn" data-tab="report">Báo Lỗi Mail</button>
+        <button class="tab-btn" data-tab="history">Lịch sử</button>
+        <button class="tab-btn" data-tab="report">Báo Lỗi</button>
       </div>
 
       <div class="card">
+        <!-- TAB NHẬN MAIL -->
         <div class="tab-panel active" id="tab-get">
           <div class="row-2">
             <div class="form-group">
@@ -257,8 +262,58 @@
 
           <button class="btn" id="btnGet" onclick="getMail()">Lấy Mail Vote</button>
           <div class="alert" id="getAlert"></div>
+
+          <div class="result-box" id="resultBox">
+            <div class="result-header">
+              <h3 id="resultTitle">Danh sách mail của bạn</h3>
+              <div class="result-actions">
+                <button class="btn-outline" onclick="copyAllMails()">Copy tất cả</button>
+                <button class="btn-outline btn-txt" onclick="downloadMailsTxt()">Tải file .txt</button>
+              </div>
+            </div>
+            <div class="mail-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:40px;">#</th>
+                    <th style="width:55%;">Mail</th>
+                    <th>Mật khẩu</th>
+                  </tr>
+                </thead>
+                <tbody id="resultBody"></tbody>
+              </table>
+            </div>
+            <div class="note-warning" id="resultNote" style="display:none;"></div>
+          </div>
         </div>
 
+        <!-- TAB LỊCH SỬ NHẬN MAIL -->
+        <div class="tab-panel" id="tab-history">
+          <div class="result-header">
+            <h3 id="histTitle">Lịch sử nhận mail</h3>
+            <div class="result-actions">
+              <button class="btn-outline" onclick="loadHistory()">Tải lại</button>
+              <button class="btn-outline" onclick="copyHistoryMails()">Copy tất cả</button>
+              <button class="btn-outline btn-txt" onclick="downloadHistoryTxt()">Tải .txt</button>
+            </div>
+          </div>
+          <div class="alert" id="histAlert"></div>
+          <div id="histContainer" class="mail-table-wrap" style="display:none;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:36px;">#</th>
+                  <th style="width:54%;">Mail / Loại / Giờ nhận</th>
+                  <th>Mật khẩu</th>
+                </tr>
+              </thead>
+              <tbody id="histBody"></tbody>
+            </table>
+          </div>
+          <div id="histEmpty" class="hist-empty">Bấm "Tải lại" để xem lịch sử mail đã nhận.</div>
+        </div>
+
+        <!-- TAB BÁO LỖI -->
         <div class="tab-panel" id="tab-report">
           <div class="row-2">
             <div class="form-group">
@@ -290,29 +345,6 @@
           <button class="btn" id="btnReport" onclick="reportError()">Gửi Báo Lỗi</button>
           <div class="alert" id="errAlert"></div>
         </div>
-
-        <div class="result-box" id="resultBox">
-          <div class="result-header">
-            <h3 id="resultTitle">Danh sách mail của bạn</h3>
-            <div class="result-actions">
-              <button class="btn-outline" onclick="copyAllMails()">Copy tất cả</button>
-              <button class="btn-outline btn-txt" onclick="downloadMailsTxt()">Tải file .txt</button>
-            </div>
-          </div>
-          <div class="mail-table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width:40px;">#</th>
-                  <th style="width:55%;">Mail</th>
-                  <th>Mật khẩu</th>
-                </tr>
-              </thead>
-              <tbody id="resultBody"></tbody>
-            </table>
-          </div>
-          <div class="note-warning" id="resultNote" style="display:none;"></div>
-        </div>
       </div>
     </div>
 
@@ -327,6 +359,8 @@
     let currentUser = null;
     let lastIssuedItems = [];
     let lastPoolName = 'mail';
+    let historyItems = [];
+    let historyLoaded = false;
     let lockTimer = null;
 
     function formatPoolLabel(name) {
@@ -359,7 +393,11 @@
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
-        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        const target = btn.dataset.tab;
+        document.getElementById('tab-' + target).classList.add('active');
+        if (target === 'history' && !historyLoaded && currentUser) {
+          loadHistory();
+        }
       });
     });
 
@@ -413,8 +451,37 @@
       lockTimer = setInterval(tick, 1000);
     }
 
+    function resetAppViews() {
+      lastIssuedItems = [];
+      historyItems = [];
+      historyLoaded = false;
+
+      document.getElementById('resultBox').classList.remove('show');
+      document.getElementById('resultBox').style.display = 'none';
+      document.getElementById('resultBody').innerHTML = '';
+
+      document.getElementById('histContainer').style.display = 'none';
+      document.getElementById('histBody').innerHTML = '';
+      document.getElementById('histEmpty').style.display = 'block';
+      document.getElementById('histEmpty').textContent = 'Bấm "Tải lại" để xem lịch sử mail đã nhận.';
+      document.getElementById('histTitle').textContent = 'Lịch sử nhận mail';
+      document.getElementById('histAlert').classList.remove('show');
+      document.getElementById('histAlert').textContent = '';
+
+      document.getElementById('getAlert').classList.remove('show');
+      document.getElementById('getAlert').textContent = '';
+      document.getElementById('errAlert').classList.remove('show');
+      document.getElementById('errAlert').textContent = '';
+
+      // Đưa tab active về lại Nhận Mail
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'get'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-get'));
+    }
+
     function enterApp(user, isNewCode) {
       currentUser = user;
+      resetAppViews();
+
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('appScreen').classList.remove('hidden');
       document.getElementById('dispName').textContent = user.threadName + ' ';
@@ -455,13 +522,17 @@
         `;
       }
       renderStock(user.stock);
+
+      if (user.taken > 0) {
+        showAlert('getAlert', 'success', `Bạn đã lấy ${user.taken} mail trước đó.`);
+      }
     }
 
     function logout() {
       currentUser = null;
+      resetAppViews();
       document.getElementById('appScreen').classList.add('hidden');
       document.getElementById('authScreen').classList.remove('hidden');
-      document.getElementById('resultBox').classList.remove('show');
     }
 
     async function postApi(payload) {
@@ -538,6 +609,7 @@
         });
         if (data.ok) {
           renderStock(data.stock);
+          historyLoaded = false; // Đánh dấu để lần sau mở tab Lịch sử sẽ tải mới
           lastIssuedItems = data.items || [];
           lastPoolName = formatPoolLabel(data.pool);
           document.getElementById('resultTitle').textContent = `Đã nhận ${lastIssuedItems.length} mail (${lastPoolName})`;
@@ -547,7 +619,9 @@
           const noteEl = document.getElementById('resultNote');
           if (data.note) { noteEl.style.display = 'block'; noteEl.textContent = data.note; }
           else { noteEl.style.display = 'none'; }
-          document.getElementById('resultBox').classList.add('show');
+          const resultBox = document.getElementById('resultBox');
+          resultBox.classList.add('show');
+          resultBox.style.display = 'block';
           showAlert('getAlert', 'success', 'Lấy mail thành công! Vui lòng lưu lại danh sách bên dưới.');
         } else {
           showAlert('getAlert', 'error', data.message || 'Không thể lấy mail lúc này.');
@@ -556,6 +630,50 @@
         showAlert('getAlert', 'error', 'Kết nối bị gián đoạn, vui lòng thử lại.');
       } finally {
         btn.disabled = false; btn.textContent = 'Lấy Mail Vote';
+      }
+    }
+
+    async function loadHistory() {
+      if (!currentUser) return;
+      const alertEl = document.getElementById('histAlert');
+      const container = document.getElementById('histContainer');
+      const emptyEl = document.getElementById('histEmpty');
+      alertEl.classList.remove('show');
+      emptyEl.style.display = 'block';
+      emptyEl.textContent = 'Đang tải lịch sử nhận mail...';
+      container.style.display = 'none';
+
+      try {
+        const data = await postApi({
+          action: 'get_history',
+          code: currentUser.code
+        });
+        if (data.ok) {
+          historyLoaded = true;
+          historyItems = data.items || [];
+          document.getElementById('histTitle').textContent = `Lịch sử nhận mail (${historyItems.length})`;
+          if (historyItems.length === 0) {
+            emptyEl.textContent = 'Bạn chưa nhận mail nào trước đó.';
+            return;
+          }
+          document.getElementById('histBody').innerHTML = historyItems.map((item, i) => `
+            <tr>
+              <td>${i + 1}</td>
+              <td>
+                <div>${escapeHtml(item.email)}</div>
+                <span class="hist-meta">${escapeHtml(formatPoolLabel(item.pool))}${item.time ? ' • ' + escapeHtml(item.time) : ''}</span>
+              </td>
+              <td>${escapeHtml(item.password)}</td>
+            </tr>
+          `).join('');
+          emptyEl.style.display = 'none';
+          container.style.display = 'block';
+        } else {
+          emptyEl.textContent = 'Không thể tải lịch sử lúc này.';
+          showAlert('histAlert', 'error', data.message || 'Không thể tải lịch sử.');
+        }
+      } catch (e) {
+        emptyEl.textContent = 'Kết nối bị gián đoạn, vui lòng thử lại.';
       }
     }
 
@@ -596,6 +714,23 @@
       const a = document.createElement('a');
       a.href = url;
       a.download = `${lastPoolName.replace(/\s+/g, '_').toLowerCase()}_${lastIssuedItems.length}_mail.txt`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function copyHistoryMails() {
+      if (!historyItems.length) return alert('Chưa có lịch sử để copy.');
+      navigator.clipboard.writeText(historyItems.map(i => `${i.email} | ${i.password}`).join('\n'))
+        .then(() => alert(`Đã copy toàn bộ ${historyItems.length} mail trong lịch sử!`));
+    }
+
+    function downloadHistoryTxt() {
+      if (!historyItems.length) return alert('Chưa có lịch sử để tải.');
+      const blob = new Blob([historyItems.map(i => `${i.email} | ${i.password}`).join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `lich_su_mail_${currentUser ? currentUser.code : 'rizer'}_${historyItems.length}_mail.txt`;
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
