@@ -30,7 +30,25 @@
       background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
       color: #fff; text-align: center; font-weight: 800; font-size: 1.02rem;
       line-height: 1.45; padding: 14px 16px; border-radius: var(--radius);
-      margin-bottom: 14px; box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
+      margin-bottom: 10px; box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
+    }
+
+    .notice-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      padding: 11px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px solid #fecaca;
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.22);
     }
 
     .card {
@@ -139,16 +157,74 @@
     .hist-empty { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 18px 10px; }
     .note-warning { margin-top: 10px; font-size: 0.85rem; color: #b45309; background: #fffbeb; border: 1px solid #fde68a; padding: 8px 12px; border-radius: 8px; }
 
+    .guide-card {
+      margin-top: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: 0 6px 20px rgba(30, 64, 175, 0.05);
+    }
+    .guide-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-bottom: 12px;
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .guide-step {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px;
+      background: #f8fbff;
+    }
+    .guide-step p {
+      font-size: 0.84rem;
+      color: #334155;
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+    .guide-step img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
     .footer-support {
       text-align: center; font-size: 0.82rem; color: var(--muted);
-      margin-top: 20px; line-height: 1.5;
+      margin-top: 16px; line-height: 1.5;
     }
 
     .hidden { display: none !important; }
 
     @media (max-width: 520px) {
-      .row-2, .mode-switch { grid-template-columns: 1fr; }
-      .card { padding: 14px; }
+      .row-2, .mode-switch, .guide-grid { grid-template-columns: 1fr; }
+      .card, .guide-card { padding: 14px; }
     }
   </style>
 </head>
@@ -156,6 +232,10 @@
   <div class="container">
     <div class="top-banner">
       ĐÂY LÀ TÀI NGUYÊN CỦA RIZER CHỈ PHỤC VỤ VOTE CHO UPRIZE
+    </div>
+
+    <div class="notice-banner">
+      <span>Muốn lấy mail hãy liên hệ earsonuprize để nhận mã và sử dụng web</span>
     </div>
 
     <!-- MÀN HÌNH 1: CHỌN PHÂN LOẠI & XÁC THỰC TRƯỚC KHI VÀO KHO -->
@@ -306,9 +386,28 @@
       </div>
     </div>
 
+    <!-- HƯỚNG DẪN LẤY LINK THREADS -->
+    <div class="guide-card">
+      <div class="guide-title">Hướng dẫn lấy link Threads</div>
+      <div class="guide-grid">
+        <div class="guide-step">
+          <p><strong>Bước 1:</strong> Mở trang cá nhân Threads của bạn rồi bấm nút chia sẻ / menu.</p>
+          <img src="./step1.png" alt="Hướng dẫn lấy link Threads bước 1" onclick="openLightbox(this.src)" onerror="this.style.display='none'" />
+        </div>
+        <div class="guide-step">
+          <p><strong>Bước 2:</strong> Chọn <strong>Sao chép liên kết</strong> và dán vào biểu mẫu khi cần.</p>
+          <img src="./step2.png" alt="Hướng dẫn lấy link Threads bước 2" onclick="openLightbox(this.src)" onerror="this.style.display='none'" />
+        </div>
+      </div>
+    </div>
+
     <div class="footer-support">
       Nếu cần hỗ trợ liên hệ earsonuprize
     </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Xem phóng to hướng dẫn" />
   </div>
 
   <script>
@@ -321,6 +420,16 @@
     let historyItems = [];
     let historyLoaded = false;
     let lockTimer = null;
+
+    function openLightbox(src) {
+      if (!src) return;
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
 
     function selectMode(mode) {
       selectedMode = mode;
