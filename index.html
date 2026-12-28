@@ -38,15 +38,8 @@
       padding: 20px; box-shadow: 0 6px 20px rgba(30, 64, 175, 0.05);
     }
 
-    .auth-switch { display: flex; gap: 6px; background: #e2eeff; padding: 5px; border-radius: 999px; margin-bottom: 16px; }
-    .auth-tab {
-      flex: 1; border: none; background: transparent; color: #334155; font-weight: 600;
-      font-size: 0.9rem; padding: 10px; border-radius: 999px; cursor: pointer;
-    }
-    .auth-tab.active { background: var(--card); color: var(--primary); box-shadow: 0 2px 8px rgba(59, 130, 246, 0.18); }
-
     .form-group { margin-bottom: 14px; }
-    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; color: #334155; }
     input, select, textarea {
       width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px;
       font-size: 0.94rem; color: var(--text); background: #fff;
@@ -54,18 +47,8 @@
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
     textarea { min-height: 110px; resize: vertical; }
 
-    .guide-box {
-      margin-top: 8px; padding: 10px 12px; background: #f0f9ff; border: 1px solid #bae6fd;
-      border-radius: 10px; font-size: 0.82rem; color: #0369a1; line-height: 1.5;
-    }
-    .guide-box strong { color: #0c4a6e; display: block; margin-bottom: 6px; }
-    .guide-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
-    .guide-step { background: #fff; border: 1px solid #e0f2fe; border-radius: 8px; padding: 6px; text-align: center; }
-    .guide-step img { width: 100%; height: auto; border-radius: 6px; display: block; margin-bottom: 4px; }
-    .guide-step span { font-size: 0.78rem; color: #334155; font-weight: 600; }
-
     .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .code-input { text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; text-align: center; font-size: 1.05rem; }
+    .code-input { text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; text-align: center; font-size: 1.08rem; }
 
     .btn {
       width: 100%; border: none; background: var(--primary); color: #fff;
@@ -125,15 +108,7 @@
 
     .hist-meta { font-size: 0.74rem; color: var(--muted); display: block; margin-top: 2px; }
     .hist-empty { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 18px 10px; }
-
     .note-warning { margin-top: 10px; font-size: 0.85rem; color: #b45309; background: #fffbeb; border: 1px solid #fde68a; padding: 8px 12px; border-radius: 8px; }
-
-    .new-code-box {
-      background: #f0fdf4; border: 2px dashed #22c55e; border-radius: 12px;
-      padding: 14px; text-align: center; margin-bottom: 14px; display: none;
-    }
-    .new-code-box.show { display: block; }
-    .new-code-val { font-size: 1.8rem; font-weight: 900; letter-spacing: 0.2em; color: #15803d; margin: 6px 0; }
 
     .footer-support {
       text-align: center;
@@ -146,7 +121,7 @@
     .hidden { display: none !important; }
 
     @media (max-width: 520px) {
-      .row-2, .guide-steps { grid-template-columns: 1fr; }
+      .row-2 { grid-template-columns: 1fr; }
       .card { padding: 14px; }
     }
   </style>
@@ -157,65 +132,15 @@
       ĐÂY LÀ TÀI NGUYÊN CỦA RIZER CHỈ PHỤC VỤ VOTE CHO UPRIZE
     </div>
 
-    <!-- MÀN HÌNH 1: ĐĂNG KÝ / ĐĂNG NHẬP -->
+    <!-- MÀN HÌNH 1: NHẬP MÃ -->
     <div id="authScreen" class="card">
-      <div class="auth-switch">
-        <button class="auth-tab active" data-auth="register">Đăng ký nhận mã</button>
-        <button class="auth-tab" data-auth="login">Đã có mã? Đăng nhập</button>
+      <div class="form-group">
+        <label for="loginCode">Nhập mã để lấy mail</label>
+        <input type="text" id="loginCode" class="code-input" maxlength="10" placeholder="Ví dụ: 1234" autocomplete="off" />
       </div>
 
-      <!-- FORM ĐĂNG KÝ -->
-      <div id="panelRegister">
-        <div class="form-group">
-          <label for="regType">Nhóm đăng ký</label>
-          <select id="regType" onchange="toggleZaloField()">
-            <option value="24h">Mail 24h / Mail 1 lần</option>
-            <option value="vv">Mail vĩnh viễn / Mail 7 ngày (group vote)</option>
-          </select>
-        </div>
-
-        <div class="form-group hidden" id="zaloGroup">
-          <label for="regZalo">Tên Zalo (Đã đăng ký trước với admin)</label>
-          <input type="text" id="regZalo" placeholder="Nhập tên Zalo của bạn" />
-        </div>
-
-        <div class="form-group">
-          <label for="regThreadName">Tên Threads</label>
-          <input type="text" id="regThreadName" placeholder="Nhập tên Threads của bạn" />
-        </div>
-
-        <div class="form-group">
-          <label for="regThreadLink">Link trang cá nhân Threads</label>
-          <input type="url" id="regThreadLink" placeholder="https://www.threads.net/@..." />
-          <div class="guide-box">
-            <strong>Hướng dẫn lấy Link Threads:</strong>
-            <div class="guide-steps">
-              <div class="guide-step">
-                <img src="step1.png" alt="Bước 1 lấy link Threads" />
-                <span>Bước 1: Mở trang cá nhân</span>
-              </div>
-              <div class="guide-step">
-                <img src="step2.png" alt="Bước 2 lấy link Threads" />
-                <span>Bước 2: Sao chép liên kết</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <button class="btn" id="btnRegister" onclick="doRegister()">Đăng ký và lấy mã</button>
-        <div class="alert" id="regAlert"></div>
-      </div>
-
-      <!-- FORM ĐĂNG NHẬP -->
-      <div id="panelLogin" class="hidden">
-        <div class="form-group">
-          <label for="loginCode">Nhập mã định danh 4 ký tự</label>
-          <input type="text" id="loginCode" class="code-input" maxlength="4" placeholder="Ví dụ: 1234" autocomplete="off" />
-        </div>
-
-        <button class="btn" id="btnLogin" onclick="doLogin()">Vào lấy mail</button>
-        <div class="alert" id="loginAlert"></div>
-      </div>
+      <button class="btn" id="btnLogin" onclick="doLogin()">Vào lấy mail</button>
+      <div class="alert" id="loginAlert"></div>
     </div>
 
     <!-- MÀN HÌNH 2: LẤY MAIL, LỊCH SỬ & BÁO LỖI -->
@@ -226,11 +151,6 @@
           <span class="user-code-badge" id="dispCode"></span>
         </div>
         <button class="btn-logout" onclick="logout()">Đổi mã / Đăng xuất</button>
-      </div>
-
-      <div class="new-code-box" id="newCodeBox">
-        <div>Mã định danh 4 ký tự của bạn (hãy lưu lại cho lần sau):</div>
-        <div class="new-code-val" id="newCodeVal"></div>
       </div>
 
       <div class="stock-bar">
@@ -247,7 +167,6 @@
       </div>
 
       <div class="card">
-        <!-- TAB NHẬN MAIL -->
         <div class="tab-panel active" id="tab-get">
           <div class="row-2">
             <div class="form-group">
@@ -287,7 +206,6 @@
           </div>
         </div>
 
-        <!-- TAB LỊCH SỬ NHẬN MAIL -->
         <div class="tab-panel" id="tab-history">
           <div class="result-header">
             <h3 id="histTitle">Lịch sử nhận mail</h3>
@@ -313,7 +231,6 @@
           <div id="histEmpty" class="hist-empty">Bấm "Tải lại" để xem lịch sử mail đã nhận.</div>
         </div>
 
-        <!-- TAB BÁO LỖI -->
         <div class="tab-panel" id="tab-report">
           <div class="row-2">
             <div class="form-group">
@@ -378,16 +295,6 @@
       return id;
     }
 
-    document.querySelectorAll('.auth-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.auth-tab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const isReg = btn.dataset.auth === 'register';
-        document.getElementById('panelRegister').classList.toggle('hidden', !isReg);
-        document.getElementById('panelLogin').classList.toggle('hidden', isReg);
-      });
-    });
-
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -400,11 +307,6 @@
         }
       });
     });
-
-    function toggleZaloField() {
-      const isVv = document.getElementById('regType').value === 'vv';
-      document.getElementById('zaloGroup').classList.toggle('hidden', !isVv);
-    }
 
     function showAlert(id, type, msg) {
       const el = document.getElementById(id);
@@ -473,12 +375,11 @@
       document.getElementById('errAlert').classList.remove('show');
       document.getElementById('errAlert').textContent = '';
 
-      // Đưa tab active về lại Nhận Mail
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'get'));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-get'));
     }
 
-    function enterApp(user, isNewCode) {
+    function enterApp(user) {
       currentUser = user;
       resetAppViews();
 
@@ -486,14 +387,6 @@
       document.getElementById('appScreen').classList.remove('hidden');
       document.getElementById('dispName').textContent = user.threadName + ' ';
       document.getElementById('dispCode').textContent = user.code;
-
-      const box = document.getElementById('newCodeBox');
-      if (isNewCode) {
-        document.getElementById('newCodeVal').textContent = user.code;
-        box.classList.add('show');
-      } else {
-        box.classList.remove('show');
-      }
 
       const poolSel = document.getElementById('pool');
       const qtySel = document.getElementById('qty');
@@ -544,30 +437,6 @@
       return await res.json();
     }
 
-    async function doRegister() {
-      const btn = document.getElementById('btnRegister');
-      btn.disabled = true; btn.textContent = 'Đang xử lý...';
-      document.getElementById('regAlert').classList.remove('show');
-      try {
-        const data = await postApi({
-          action: 'register',
-          type: document.getElementById('regType').value,
-          zaloName: document.getElementById('regZalo').value.trim(),
-          threadName: document.getElementById('regThreadName').value.trim(),
-          threadLink: document.getElementById('regThreadLink').value.trim()
-        });
-        if (data.ok) {
-          enterApp(data, true);
-        } else {
-          showAlert('regAlert', 'error', data.message || 'Không thể đăng ký lúc này.');
-        }
-      } catch (e) {
-        showAlert('regAlert', 'error', 'Kết nối bị gián đoạn, vui lòng thử lại.');
-      } finally {
-        btn.disabled = false; btn.textContent = 'Đăng ký và lấy mã';
-      }
-    }
-
     async function doLogin() {
       const btn = document.getElementById('btnLogin');
       btn.disabled = true; btn.textContent = 'Đang kiểm tra...';
@@ -579,7 +448,7 @@
           clientId: getClientId()
         });
         if (data.ok) {
-          enterApp(data, false);
+          enterApp(data);
         } else if (data.lockedUntil) {
           startLockCountdown(data.lockedUntil);
         } else {
@@ -609,7 +478,7 @@
         });
         if (data.ok) {
           renderStock(data.stock);
-          historyLoaded = false; // Đánh dấu để lần sau mở tab Lịch sử sẽ tải mới
+          historyLoaded = false;
           lastIssuedItems = data.items || [];
           lastPoolName = formatPoolLabel(data.pool);
           document.getElementById('resultTitle').textContent = `Đã nhận ${lastIssuedItems.length} mail (${lastPoolName})`;
