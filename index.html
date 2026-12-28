@@ -251,9 +251,14 @@
           <input type="text" id="zaloInput" placeholder="Nhập tên Zalo đã đăng ký với admin" autocomplete="off" />
         </div>
 
+        <div class="form-group" id="threadsNameGroup">
+          <label for="threadsNameInput">Tên Threads</label>
+          <input type="text" id="threadsNameInput" placeholder="Nhập tên Threads đã đăng ký với admin" autocomplete="off" />
+        </div>
+
         <div class="form-group">
           <label for="loginCode">Mã số được cung cấp bởi admin</label>
-          <input type="text" id="loginCode" class="code-input" maxlength="10" placeholder="Ví dụ: @3N@" autocomplete="off" />
+          <input type="text" id="loginCode" class="code-input" maxlength="10" placeholder="Ví dụ: 1234" autocomplete="off" />
         </div>
 
         <label class="terms-row" for="agreeTerms">
@@ -602,11 +607,16 @@
     async function doLogin() {
       const code = document.getElementById('loginCode').value.trim().toUpperCase();
       const zalo = document.getElementById('zaloInput').value.trim();
+      const threadsName = document.getElementById('threadsNameInput').value.trim();
       const agreed = document.getElementById('agreeTerms').checked;
 
       document.getElementById('loginAlert').classList.remove('show');
       if (selectedMode === 'vv' && !zalo) {
         showAlert('loginAlert', 'error', 'Cảnh báo: Vui lòng nhập tên Zalo cho mục Mail VV.');
+        return;
+      }
+      if (!threadsName) {
+        showAlert('loginAlert', 'error', 'Cảnh báo: Vui lòng nhập Tên Threads.');
         return;
       }
       if (!code) {
@@ -626,11 +636,13 @@
           code: code,
           mode: selectedMode,
           zalo: zalo,
+          threadsName: threadsName,
           agreedTerms: true,
           clientId: getClientId()
         });
         if (data.ok) {
           data.zalo = zalo;
+          data.threadsName = threadsName;
           data.agreedTerms = true;
           enterApp(data);
         } else if (data.lockedUntil) {
@@ -658,6 +670,7 @@
           action: 'get_mail',
           code: currentUser.code,
           zalo: currentUser.zalo || '',
+          threadsName: currentUser.threadsName || '',
           agreedTerms: true,
           pool: document.getElementById('pool').value,
           quantity: Number(document.getElementById('qty').value)
