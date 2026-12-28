@@ -114,9 +114,16 @@
       background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px;
       font-size: 0.88rem;
     }
+    .user-bar-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .user-code-badge {
       background: var(--primary); color: #fff; font-weight: 800; padding: 3px 10px; border-radius: 999px; letter-spacing: 0.08em;
     }
+    .btn-refresh {
+      background: #e0f2fe; color: #1d4ed8; border: 1px solid #bae6fd; padding: 5px 10px;
+      border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-refresh:hover { background: #bae6fd; }
+    .btn-refresh:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-logout {
       background: #fff; color: #475569; border: 1px solid #cbd5e1; padding: 5px 10px;
       border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
@@ -293,7 +300,10 @@
           <strong id="dispName"></strong>
           <span class="user-code-badge" id="dispCode"></span>
         </div>
-        <button class="btn-logout" onclick="logout()">Đổi mã / Đăng xuất</button>
+        <div class="user-bar-actions">
+          <button type="button" class="btn-refresh" id="btnRefreshData" onclick="refreshAllData()">Tải lại dữ liệu</button>
+          <button type="button" class="btn-logout" onclick="logout()">Đổi mã / Đăng xuất</button>
+        </div>
       </div>
 
       <div class="stock-bar">
@@ -491,6 +501,32 @@
       set('st-1lan', stock['Mail 1 lần'] ?? 0);
       set('st-vv', stock['Mail VV (grp vote)'] ?? 0);
       set('st-7ngay', stock['Mail 7 ngày (grp vote)'] ?? 0);
+    }
+
+    async function refreshAllData() {
+      if (!currentUser) return;
+      const btn = document.getElementById('btnRefreshData');
+      const activeTab = document.querySelector('.tab-btn.active')?.dataset.tab || 'get';
+      btn.disabled = true;
+      btn.textContent = 'Đang tải...';
+      try {
+        const sep = API_URL.indexOf('?') === -1 ? '?' : '&';
+        const res = await fetch(`${API_URL}${sep}action=init&_t=${Date.now()}`);
+        const data = await res.json();
+        if (data && data.ok && data.stock) {
+          renderStock(data.stock);
+        }
+        historyLoaded = false;
+        if (activeTab === 'history') {
+          await loadHistory();
+        }
+        showAlert('getAlert', 'success', 'Đã cập nhật tồn kho mới nhất từ Sheet.');
+      } catch (e) {
+        showAlert('getAlert', 'error', 'Không thể tải lại dữ liệu, vui lòng thử lại.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Tải lại dữ liệu';
+      }
     }
 
     function startLockCountdown(untilMs) {
