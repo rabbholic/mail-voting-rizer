@@ -167,17 +167,17 @@
 
       <div class="form-group" id="zaloFieldGroup">
         <label for="zaloInput">Tên Zalo</label>
-        <input type="text" id="zaloInput" placeholder="Nhập tên Zalo của bạn" autocomplete="off" />
+        <input type="text" id="zaloInput" placeholder="Nhập tên Zalo đã đăng ký với admin" autocomplete="off" />
       </div>
 
       <div class="form-group">
         <label for="loginCode">Mã số được cung cấp bởi admin</label>
-        <input type="text" id="loginCode" class="code-input" maxlength="10" placeholder="Ví dụ: A7X9" autocomplete="off" />
+        <input type="text" id="loginCode" class="code-input" maxlength="10" placeholder="Ví dụ: @3N@" autocomplete="off" />
       </div>
 
       <label class="terms-row" for="agreeTerms">
         <input type="checkbox" id="agreeTerms" />
-        <span>Đồng ý điều khoản nếu vote nghệ sĩ khác sẽ bị block vĩnh viễn</span>
+        <span>Tôi đồng ý nếu tôi vote cho người khác tôi sẽ bị block mã số vĩnh viễn</span>
       </label>
 
       <button class="btn" id="btnLogin" onclick="doLogin()">Xác nhận &amp; chọn mail</button>
@@ -495,15 +495,15 @@
 
       document.getElementById('loginAlert').classList.remove('show');
       if (selectedMode === 'vv' && !zalo) {
-        showAlert('loginAlert', 'error', 'Vui lòng nhập tên Zalo cho mục Mail VV.');
+        showAlert('loginAlert', 'error', 'Cảnh báo: Vui lòng nhập tên Zalo cho mục Mail VV.');
         return;
       }
       if (!code) {
-        showAlert('loginAlert', 'error', 'Vui lòng nhập mã số được cung cấp bởi admin.');
+        showAlert('loginAlert', 'error', 'Cảnh báo: Vui lòng nhập mã số được cung cấp bởi admin.');
         return;
       }
       if (!agreed) {
-        showAlert('loginAlert', 'error', 'Vui lòng tích đồng ý điều khoản trước khi tiếp tục.');
+        showAlert('loginAlert', 'error', 'Cảnh báo: Bạn cần tích "Tôi đồng ý nếu tôi vote cho người khác tôi sẽ bị block mã số vĩnh viễn".');
         return;
       }
 
