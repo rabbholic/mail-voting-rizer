@@ -38,6 +38,25 @@
       padding: 20px; box-shadow: 0 6px 20px rgba(30, 64, 175, 0.05);
     }
 
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      background: #e2eeff;
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .mode-btn {
+      border: none; background: transparent; color: #334155;
+      font-weight: 700; font-size: 0.9rem; padding: 11px 10px;
+      border-radius: 9px; cursor: pointer;
+    }
+    .mode-btn.active {
+      background: #fff; color: var(--primary);
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.16);
+    }
+
     .form-group { margin-bottom: 14px; }
     label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; color: #334155; }
     input, select, textarea {
@@ -49,6 +68,16 @@
 
     .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .code-input { text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; text-align: center; font-size: 1.08rem; }
+
+    .terms-row {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.88rem; line-height: 1.45; color: #334155; cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .terms-row input[type="checkbox"] {
+      width: 18px; height: 18px; margin-top: 2px; flex: 0 0 auto;
+      accent-color: var(--primary); cursor: pointer;
+    }
 
     .btn {
       width: 100%; border: none; background: var(--primary); color: #fff;
@@ -111,17 +140,14 @@
     .note-warning { margin-top: 10px; font-size: 0.85rem; color: #b45309; background: #fffbeb; border: 1px solid #fde68a; padding: 8px 12px; border-radius: 8px; }
 
     .footer-support {
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 20px;
-      line-height: 1.5;
+      text-align: center; font-size: 0.82rem; color: var(--muted);
+      margin-top: 20px; line-height: 1.5;
     }
 
     .hidden { display: none !important; }
 
     @media (max-width: 520px) {
-      .row-2 { grid-template-columns: 1fr; }
+      .row-2, .mode-switch { grid-template-columns: 1fr; }
       .card { padding: 14px; }
     }
   </style>
@@ -132,18 +158,33 @@
       ĐÂY LÀ TÀI NGUYÊN CỦA RIZER CHỈ PHỤC VỤ VOTE CHO UPRIZE
     </div>
 
-    <!-- MÀN HÌNH 1: NHẬP MÃ -->
+    <!-- MÀN HÌNH 1: CHỌN PHÂN LOẠI & XÁC THỰC TRƯỚC KHI VÀO KHO -->
     <div id="authScreen" class="card">
-      <div class="form-group">
-        <label for="loginCode">Nhập mã để lấy mail</label>
-        <input type="text" id="loginCode" class="code-input" maxlength="10" placeholder="Ví dụ: 1234" autocomplete="off" />
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" id="modeVvBtn" onclick="selectMode('vv')">Mail VV</button>
+        <button type="button" class="mode-btn" id="mode24hBtn" onclick="selectMode('24h')">Mail 24h / 1 lần</button>
       </div>
 
-      <button class="btn" id="btnLogin" onclick="doLogin()">Vào lấy mail</button>
+      <div class="form-group" id="zaloFieldGroup">
+        <label for="zaloInput">Tên Zalo</label>
+        <input type="text" id="zaloInput" placeholder="Nhập tên Zalo của bạn" autocomplete="off" />
+      </div>
+
+      <div class="form-group">
+        <label for="loginCode">Mã số được cung cấp bởi admin</label>
+        <input type="text" id="loginCode" class="code-input" maxlength="10" placeholder="Ví dụ: A7X9" autocomplete="off" />
+      </div>
+
+      <label class="terms-row" for="agreeTerms">
+        <input type="checkbox" id="agreeTerms" />
+        <span>Đồng ý điều khoản nếu vote nghệ sĩ khác sẽ bị block vĩnh viễn</span>
+      </label>
+
+      <button class="btn" id="btnLogin" onclick="doLogin()">Xác nhận &amp; chọn mail</button>
       <div class="alert" id="loginAlert"></div>
     </div>
 
-    <!-- MÀN HÌNH 2: LẤY MAIL, LỊCH SỬ & BÁO LỖI -->
+    <!-- MÀN HÌNH 2: LỰA CHỌN MAIL THEO PHÂN LOẠI, LỊCH SỬ & BÁO LỖI -->
     <div id="appScreen" class="hidden">
       <div class="user-bar">
         <div>
@@ -174,7 +215,7 @@
               <select id="pool"></select>
             </div>
             <div class="form-group">
-              <label for="qty">Số lượng cần lấy</label>
+              <label for="qty">Số lượng mail mong muốn</label>
               <select id="qty"></select>
             </div>
           </div>
@@ -273,12 +314,21 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxrF99LI1ZjG7tN9YODukYeW1xu-zVfLoGiSHrGN0P35gsAiDwel1B4FXVsFcz8ksaY/exec';
 
+    let selectedMode = 'vv';
     let currentUser = null;
     let lastIssuedItems = [];
     let lastPoolName = 'mail';
     let historyItems = [];
     let historyLoaded = false;
     let lockTimer = null;
+
+    function selectMode(mode) {
+      selectedMode = mode;
+      document.getElementById('modeVvBtn').classList.toggle('active', mode === 'vv');
+      document.getElementById('mode24hBtn').classList.toggle('active', mode === '24h');
+      document.getElementById('zaloFieldGroup').classList.toggle('hidden', mode !== 'vv');
+      document.getElementById('loginAlert').classList.remove('show');
+    }
 
     function formatPoolLabel(name) {
       if (name === 'Mail VV (grp vote)') return 'Mail vĩnh viễn (group vote)';
@@ -424,6 +474,7 @@
     function logout() {
       currentUser = null;
       resetAppViews();
+      document.getElementById('agreeTerms').checked = false;
       document.getElementById('appScreen').classList.add('hidden');
       document.getElementById('authScreen').classList.remove('hidden');
     }
@@ -438,16 +489,38 @@
     }
 
     async function doLogin() {
+      const code = document.getElementById('loginCode').value.trim().toUpperCase();
+      const zalo = document.getElementById('zaloInput').value.trim();
+      const agreed = document.getElementById('agreeTerms').checked;
+
+      document.getElementById('loginAlert').classList.remove('show');
+      if (selectedMode === 'vv' && !zalo) {
+        showAlert('loginAlert', 'error', 'Vui lòng nhập tên Zalo cho mục Mail VV.');
+        return;
+      }
+      if (!code) {
+        showAlert('loginAlert', 'error', 'Vui lòng nhập mã số được cung cấp bởi admin.');
+        return;
+      }
+      if (!agreed) {
+        showAlert('loginAlert', 'error', 'Vui lòng tích đồng ý điều khoản trước khi tiếp tục.');
+        return;
+      }
+
       const btn = document.getElementById('btnLogin');
       btn.disabled = true; btn.textContent = 'Đang kiểm tra...';
-      document.getElementById('loginAlert').classList.remove('show');
       try {
         const data = await postApi({
           action: 'login',
-          code: document.getElementById('loginCode').value.trim().toUpperCase(),
+          code: code,
+          mode: selectedMode,
+          zalo: zalo,
+          agreedTerms: true,
           clientId: getClientId()
         });
         if (data.ok) {
+          data.zalo = zalo;
+          data.agreedTerms = true;
           enterApp(data);
         } else if (data.lockedUntil) {
           startLockCountdown(data.lockedUntil);
@@ -460,7 +533,7 @@
         if (!localStorage.getItem('rz_login_lock_until')) {
           btn.disabled = false;
         }
-        btn.textContent = 'Vào lấy mail';
+        btn.textContent = 'Xác nhận & chọn mail';
       }
     }
 
@@ -473,6 +546,8 @@
         const data = await postApi({
           action: 'get_mail',
           code: currentUser.code,
+          zalo: currentUser.zalo || '',
+          agreedTerms: true,
           pool: document.getElementById('pool').value,
           quantity: Number(document.getElementById('qty').value)
         });
