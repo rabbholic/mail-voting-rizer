@@ -167,7 +167,7 @@
           <label for="regType">Nhóm đăng ký</label>
           <select id="regType" onchange="toggleZaloField()">
             <option value="24h">Mail 24h / Mail 1 lần</option>
-            <option value="vv">Mail VV / Mail 7 ngày (grp vote)</option>
+            <option value="vv">Mail vĩnh viễn / Mail 7 ngày (group vote)</option>
           </select>
         </div>
 
@@ -199,7 +199,7 @@
           </div>
         </div>
 
-        <button class="btn" id="btnRegister" onclick="doRegister()">Đăng ký &amp; Nhận mã 4 ký tự</button>
+        <button class="btn" id="btnRegister" onclick="doRegister()">Đăng ký và lấy mã</button>
         <div class="alert" id="regAlert"></div>
       </div>
 
@@ -207,7 +207,7 @@
       <div id="panelLogin" class="hidden">
         <div class="form-group">
           <label for="loginCode">Nhập mã định danh 4 ký tự</label>
-          <input type="text" id="loginCode" class="code-input" maxlength="4" placeholder="VD: 1234" autocomplete="off" />
+          <input type="text" id="loginCode" class="code-input" maxlength="4" placeholder="Ví dụ: 1234" autocomplete="off" />
         </div>
 
         <button class="btn" id="btnLogin" onclick="doLogin()">Vào lấy mail</button>
@@ -233,8 +233,8 @@
       <div class="stock-bar">
         <div class="stock-item"><span>Mail 24h</span><span class="stock-count" id="st-24h">...</span></div>
         <div class="stock-item"><span>Mail 1 lần</span><span class="stock-count" id="st-1lan">...</span></div>
-        <div class="stock-item"><span>Mail VV (grp vote)</span><span class="stock-count" id="st-vv">...</span></div>
-        <div class="stock-item"><span>Mail 7 ngày (grp vote)</span><span class="stock-count" id="st-7ngay">...</span></div>
+        <div class="stock-item"><span>Mail vĩnh viễn (group vote)</span><span class="stock-count" id="st-vv">...</span></div>
+        <div class="stock-item"><span>Mail 7 ngày (group vote)</span><span class="stock-count" id="st-7ngay">...</span></div>
       </div>
 
       <div class="tabs">
@@ -266,15 +266,15 @@
               <select id="errPool">
                 <option value="Mail 24h">Mail 24h</option>
                 <option value="Mail 1 lần">Mail 1 lần</option>
-                <option value="Mail VV (grp vote)">Mail VV (grp vote)</option>
-                <option value="Mail 7 ngày (grp vote)">Mail 7 ngày (grp vote)</option>
+                <option value="Mail VV (grp vote)">Mail vĩnh viễn (group vote)</option>
+                <option value="Mail 7 ngày (grp vote)">Mail 7 ngày (group vote)</option>
               </select>
             </div>
             <div class="form-group">
               <label for="errReason">Lý do lỗi</label>
               <select id="errReason">
                 <option value="Sai mật khẩu">Sai mật khẩu</option>
-                <option value="Bắt xác minh SĐT / Captcha">Bắt xác minh SĐT / Captcha</option>
+                <option value="Bắt xác minh số điện thoại / Captcha">Bắt xác minh số điện thoại / Captcha</option>
                 <option value="Tài khoản bị khóa">Tài khoản bị khóa</option>
                 <option value="Đã được vote trước đó">Đã được vote trước đó</option>
                 <option value="Lỗi khác">Lỗi khác</option>
@@ -328,6 +328,12 @@
     let lastIssuedItems = [];
     let lastPoolName = 'mail';
     let lockTimer = null;
+
+    function formatPoolLabel(name) {
+      if (name === 'Mail VV (grp vote)') return 'Mail vĩnh viễn (group vote)';
+      if (name === 'Mail 7 ngày (grp vote)') return 'Mail 7 ngày (group vote)';
+      return name || 'mail';
+    }
 
     function getClientId() {
       let id = localStorage.getItem('rz_client_id');
@@ -426,8 +432,8 @@
       const qtySel = document.getElementById('qty');
       if (user.role === 'vv') {
         poolSel.innerHTML = `
-          <option value="Mail VV (grp vote)">Mail VV (grp vote)</option>
-          <option value="Mail 7 ngày (grp vote)">Mail 7 ngày (grp vote)</option>
+          <option value="Mail VV (grp vote)">Mail vĩnh viễn (group vote)</option>
+          <option value="Mail 7 ngày (grp vote)">Mail 7 ngày (group vote)</option>
         `;
         qtySel.innerHTML = `
           <option value="10">10 mail</option>
@@ -487,7 +493,7 @@
       } catch (e) {
         showAlert('regAlert', 'error', 'Kết nối bị gián đoạn, vui lòng thử lại.');
       } finally {
-        btn.disabled = false; btn.textContent = 'Đăng ký & Nhận mã 4 ký tự';
+        btn.disabled = false; btn.textContent = 'Đăng ký và lấy mã';
       }
     }
 
@@ -533,7 +539,7 @@
         if (data.ok) {
           renderStock(data.stock);
           lastIssuedItems = data.items || [];
-          lastPoolName = data.pool || 'mail';
+          lastPoolName = formatPoolLabel(data.pool);
           document.getElementById('resultTitle').textContent = `Đã nhận ${lastIssuedItems.length} mail (${lastPoolName})`;
           document.getElementById('resultBody').innerHTML = lastIssuedItems.map((item, i) => `
             <tr><td>${i + 1}</td><td>${escapeHtml(item.email)}</td><td>${escapeHtml(item.password)}</td></tr>
