@@ -325,11 +325,10 @@
       line-height: 1.5;
     }
 
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
+        .footer-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
       margin-bottom: 12px;
     }
 
@@ -337,15 +336,16 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 9px 16px;
+      gap: 4px;
+      padding: 9px 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.92);
       border: 1.5px solid #93c5fd;
       color: #1e3a8a;
-      font-size: 0.83rem;
+      font-size: clamp(0.7rem, 2.9vw, 0.82rem);
       font-weight: 700;
       text-decoration: none;
+      white-space: nowrap;
       box-shadow: 0 4px 12px rgba(59, 130, 246, 0.12);
       backdrop-filter: blur(6px);
       transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
@@ -360,32 +360,22 @@
     }
 
     .footer-pill svg {
-      width: 14px;
-      height: 14px;
+      width: 12px;
+      height: 12px;
       flex: 0 0 auto;
-    }
-
-    .hidden { display: none !important; }
-
-    @media (max-width: 480px) {
-      body { padding: 18px 12px 32px; justify-content: flex-start; }
-      .row-2 { grid-template-columns: 1fr; }
-      .card { padding: 18px 15px; }
-      .card-sparkle-l { left: -9px; width: 20px; height: 20px; }
-      .card-sparkle-r { right: -9px; width: 20px; height: 20px; }
-      .card-cloud { right: 16px; width: 82px; top: -15px; }
-      .mode-btn { font-size: 0.82rem; padding: 10px 6px; }
     }
 
     @media (max-width: 420px) {
       .footer-links {
-        flex-direction: column;
-        align-items: stretch;
+        gap: 6px;
       }
       .footer-pill {
-        width: 100%;
+        padding: 8px 6px;
+        gap: 3px;
+        font-size: clamp(0.66rem, 2.85vw, 0.76rem);
       }
     }
+
   </style>
 </head>
 <body>
@@ -566,16 +556,16 @@
       </div>
     </div>
 
-    <div class="footer-support">
+       <div class="footer-support">
       <div class="footer-links">
-        <a class="footer-pill" href="https://eyesonuprize.github.io/UPRIZE-Streaming-Tracker/" target="_blank" rel="noopener noreferrer">
-          <span>UPRIZE Tracker Streaming</span>
+        <a class="footer-pill" href="LINK_TRACKER_VOTING_CUA_BA" target="_blank" rel="noopener noreferrer">
+          <span>UPRIZE Tracker Voting</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M7 17L17 7"/><path d="M8 7h9v9"/>
           </svg>
         </a>
-        <a class="footer-pill" href="LINK_TRACKER_VOTING_CUA_BA" target="_blank" rel="noopener noreferrer">
-          <span>UPRIZE Tracker Voting</span>
+        <a class="footer-pill" href="https://eyesonuprize.github.io/UPRIZE-Streaming-Tracker/" target="_blank" rel="noopener noreferrer">
+          <span>UPRIZE Tracker Streaming</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M7 17L17 7"/><path d="M8 7h9v9"/>
           </svg>
@@ -583,7 +573,7 @@
       </div>
       Nếu cần hỗ trợ liên hệ earsonuprize hoặc banhcanhbotnang
     </div>
-  </div>
+
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxrF99LI1ZjG7tN9YODukYeW1xu-zVfLoGiSHrGN0P35gsAiDwel1B4FXVsFcz8ksaY/exec';
