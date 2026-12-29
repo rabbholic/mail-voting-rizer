@@ -66,7 +66,7 @@
       max-width: 580px;
     }
 
-    /* Banner tài nguyên gọn đẹp giống ảnh tham chiếu */
+    /* Banner tài nguyên gọn đẹp */
     .top-banner {
       background: linear-gradient(180deg, #2563eb 0%, #3b82f6 100%);
       color: #fff;
@@ -81,7 +81,7 @@
       letter-spacing: 0.01em;
     }
 
-    /* Banner cảnh báo hồng san hô pastel, bỏ chuông */
+    /* Banner cảnh báo hồng san hô pastel, không chuông */
     .notice-banner {
       text-align: center;
       background: linear-gradient(135deg, #fecdd3 0%, #fda4af 100%);
@@ -325,7 +325,8 @@
       line-height: 1.5;
     }
 
-           .footer-links {
+    /* Luôn xếp 2 nút nằm ngang cạnh nhau 50/50 trên cả Web & Mobile */
+    .footer-links {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
@@ -365,6 +366,18 @@
       flex: 0 0 auto;
     }
 
+    .hidden { display: none !important; }
+
+    @media (max-width: 480px) {
+      body { padding: 18px 12px 32px; justify-content: flex-start; }
+      .row-2 { grid-template-columns: 1fr; }
+      .card { padding: 18px 15px; }
+      .card-sparkle-l { left: -9px; width: 20px; height: 20px; }
+      .card-sparkle-r { right: -9px; width: 20px; height: 20px; }
+      .card-cloud { right: 16px; width: 82px; top: -15px; }
+      .mode-btn { font-size: 0.82rem; padding: 10px 6px; }
+    }
+
     @media (max-width: 420px) {
       .footer-links {
         gap: 6px;
@@ -375,7 +388,6 @@
         font-size: clamp(0.66rem, 2.85vw, 0.76rem);
       }
     }
-
   </style>
 </head>
 <body>
@@ -556,7 +568,7 @@
       </div>
     </div>
 
-           <div class="footer-support">
+    <div class="footer-support">
       <div class="footer-links">
         <a class="footer-pill" href="LINK_TRACKER_VOTING_CUA_BA" target="_blank" rel="noopener noreferrer">
           <span>UPRIZE Tracker Voting</span>
@@ -573,8 +585,7 @@
       </div>
       Nếu cần hỗ trợ liên hệ earsonuprize hoặc banhcanhbotnang
     </div>
-
-
+  </div>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxrF99LI1ZjG7tN9YODukYeW1xu-zVfLoGiSHrGN0P35gsAiDwel1B4FXVsFcz8ksaY/exec';
