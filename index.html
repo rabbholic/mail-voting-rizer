@@ -321,8 +321,48 @@
       text-align: center;
       font-size: 0.8rem;
       color: #64748b;
-      margin-top: 16px;
+      margin-top: 18px;
       line-height: 1.5;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #93c5fd;
+      color: #1e3a8a;
+      font-size: 0.83rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.12);
+      backdrop-filter: blur(6px);
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .footer-pill:hover {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      border-color: transparent;
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.24);
+    }
+
+    .footer-pill svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
     }
 
     .hidden { display: none !important; }
@@ -335,6 +375,16 @@
       .card-sparkle-r { right: -9px; width: 20px; height: 20px; }
       .card-cloud { right: 16px; width: 82px; top: -15px; }
       .mode-btn { font-size: 0.82rem; padding: 10px 6px; }
+    }
+
+    @media (max-width: 420px) {
+      .footer-links {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .footer-pill {
+        width: 100%;
+      }
     }
   </style>
 </head>
@@ -517,6 +567,20 @@
     </div>
 
     <div class="footer-support">
+      <div class="footer-links">
+        <a class="footer-pill" href="https://eyesonuprize.github.io/UPRIZE-Streaming-Tracker/" target="_blank" rel="noopener noreferrer">
+          <span>UPRIZE Tracker Streaming</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </a>
+        <a class="footer-pill" href="LINK_TRACKER_VOTING_CUA_BA" target="_blank" rel="noopener noreferrer">
+          <span>UPRIZE Tracker Voting</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7"/><path d="M8 7h9v9"/>
+          </svg>
+        </a>
+      </div>
       Nếu cần hỗ trợ liên hệ earsonuprize hoặc banhcanhbotnang
     </div>
   </div>
