@@ -164,64 +164,6 @@
     .hist-empty { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 18px 10px; }
     .note-warning { margin-top: 10px; font-size: 0.85rem; color: #b45309; background: #fffbeb; border: 1px solid #fde68a; padding: 8px 12px; border-radius: 8px; }
 
-    .guide-card {
-      margin-top: 16px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      box-shadow: 0 6px 20px rgba(30, 64, 175, 0.05);
-    }
-    .guide-title {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: #1e3a8a;
-      margin-bottom: 12px;
-    }
-    .guide-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .guide-step {
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 10px;
-      background: #f8fbff;
-    }
-    .guide-step p {
-      font-size: 0.84rem;
-      color: #334155;
-      line-height: 1.45;
-      margin-bottom: 8px;
-    }
-    .guide-step img {
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      display: block;
-      cursor: zoom-in;
-    }
-
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.82);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 999;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: 100%;
-      max-height: 90vh;
-      border-radius: 12px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    }
-
     .footer-support {
       text-align: center; font-size: 0.82rem; color: var(--muted);
       margin-top: 16px; line-height: 1.5;
@@ -230,8 +172,8 @@
     .hidden { display: none !important; }
 
     @media (max-width: 520px) {
-      .row-2, .mode-switch, .guide-grid { grid-template-columns: 1fr; }
-      .card, .guide-card { padding: 14px; }
+      .row-2, .mode-switch { grid-template-columns: 1fr; }
+      .card { padding: 14px; }
     }
   </style>
 </head>
@@ -242,25 +184,20 @@
     </div>
 
     <div class="notice-banner">
-      <span>Muốn lấy mail hãy liên hệ earsonuprize để nhận mã và sử dụng web</span>
+      <span>Hãy liên hệ 'earsonuprize' hoặc 'banhcanhbotnang' để nhận mail và sử dụng web</span>
     </div>
 
     <!-- MÀN HÌNH 1: CHỌN PHÂN LOẠI & XÁC THỰC TRƯỚC KHI VÀO KHO -->
     <div id="authScreen">
       <div class="card">
         <div class="mode-switch">
-          <button type="button" class="mode-btn active" id="modeVvBtn" onclick="selectMode('vv')">Mail VV</button>
-          <button type="button" class="mode-btn" id="mode24hBtn" onclick="selectMode('24h')">Mail 24h / 1 lần</button>
+          <button type="button" class="mode-btn active" id="mode24hBtn" onclick="selectMode('24h')">Mail 24h / 1 lần</button>
+          <button type="button" class="mode-btn" id="modeVvBtn" onclick="selectMode('vv')">Mail vĩnh viễn (group vote)</button>
         </div>
 
-        <div class="form-group" id="zaloFieldGroup">
+        <div class="form-group hidden" id="zaloFieldGroup">
           <label for="zaloInput">Tên Zalo</label>
           <input type="text" id="zaloInput" placeholder="Nhập tên Zalo đã đăng ký với admin" autocomplete="off" />
-        </div>
-
-        <div class="form-group" id="threadsNameGroup">
-          <label for="threadsNameInput">Tên Threads</label>
-          <input type="text" id="threadsNameInput" placeholder="Nhập tên Threads đã đăng ký với admin" autocomplete="off" />
         </div>
 
         <div class="form-group">
@@ -270,26 +207,11 @@
 
         <label class="terms-row" for="agreeTerms">
           <input type="checkbox" id="agreeTerms" />
-          <span>Tôi đồng ý nếu tôi vote cho người khác tôi sẽ bị block mã số vĩnh viễn</span>
+          <span>Đồng ý điều khoản nếu vote cho người khác ngoài UPRIZE sẽ bị block mã số</span>
         </label>
 
         <button class="btn" id="btnLogin" onclick="doLogin()">Xác nhận &amp; chọn mail</button>
         <div class="alert" id="loginAlert"></div>
-      </div>
-
-      <!-- HƯỚNG DẪN LẤY LINK THREADS (CHỈ HIỆN Ở TRANG ĐẦU, SANG KHO SẼ MẤT) -->
-      <div class="guide-card" id="threadsGuideCard">
-        <div class="guide-title">Hướng dẫn lấy link Threads</div>
-        <div class="guide-grid">
-          <div class="guide-step">
-            <p><strong>Bước 1:</strong> Mở trang cá nhân Threads của bạn rồi bấm nút chia sẻ.</p>
-            <img src="./step1.png" alt="Hướng dẫn lấy link Threads bước 1" onclick="openLightbox(this.src)" onerror="this.style.display='none'" />
-          </div>
-          <div class="guide-step">
-            <p><strong>Bước 2:</strong> Chọn <strong>Sao chép liên kết</strong> và dán vào biểu mẫu khi cần.</p>
-            <img src="./step2.png" alt="Hướng dẫn lấy link Threads bước 2" onclick="openLightbox(this.src)" onerror="this.style.display='none'" />
-          </div>
-        </div>
       </div>
     </div>
 
@@ -419,18 +341,14 @@
     </div>
 
     <div class="footer-support">
-      Nếu cần hỗ trợ liên hệ earsonuprize
+      Nếu cần hỗ trợ liên hệ earsonuprize hoặc banhcanhbotnang
     </div>
-  </div>
-
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <img id="lightboxImg" src="" alt="Xem phóng to hướng dẫn" />
   </div>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxrF99LI1ZjG7tN9YODukYeW1xu-zVfLoGiSHrGN0P35gsAiDwel1B4FXVsFcz8ksaY/exec';
 
-    let selectedMode = 'vv';
+    let selectedMode = '24h';
     let currentUser = null;
     let lastIssuedItems = [];
     let lastPoolName = 'mail';
@@ -438,20 +356,10 @@
     let historyLoaded = false;
     let lockTimer = null;
 
-    function openLightbox(src) {
-      if (!src) return;
-      document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightbox').classList.add('open');
-    }
-
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('open');
-    }
-
     function selectMode(mode) {
       selectedMode = mode;
-      document.getElementById('modeVvBtn').classList.toggle('active', mode === 'vv');
       document.getElementById('mode24hBtn').classList.toggle('active', mode === '24h');
+      document.getElementById('modeVvBtn').classList.toggle('active', mode === 'vv');
       document.getElementById('zaloFieldGroup').classList.toggle('hidden', mode !== 'vv');
       document.getElementById('loginAlert').classList.remove('show');
     }
@@ -587,7 +495,7 @@
 
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('appScreen').classList.remove('hidden');
-      document.getElementById('dispName').textContent = user.threadName + ' ';
+      document.getElementById('dispName').textContent = (user.threadName || ('Mã ' + user.code)) + ' ';
       document.getElementById('dispCode').textContent = user.code;
 
       const poolSel = document.getElementById('pool');
@@ -643,16 +551,11 @@
     async function doLogin() {
       const code = document.getElementById('loginCode').value.trim().toUpperCase();
       const zalo = document.getElementById('zaloInput').value.trim();
-      const threadsName = document.getElementById('threadsNameInput').value.trim();
       const agreed = document.getElementById('agreeTerms').checked;
 
       document.getElementById('loginAlert').classList.remove('show');
       if (selectedMode === 'vv' && !zalo) {
-        showAlert('loginAlert', 'error', 'Cảnh báo: Vui lòng nhập tên Zalo cho mục Mail VV.');
-        return;
-      }
-      if (!threadsName) {
-        showAlert('loginAlert', 'error', 'Cảnh báo: Vui lòng nhập Tên Threads.');
+        showAlert('loginAlert', 'error', 'Cảnh báo: Vui lòng nhập tên Zalo cho mục Mail vĩnh viễn (group vote).');
         return;
       }
       if (!code) {
@@ -660,7 +563,7 @@
         return;
       }
       if (!agreed) {
-        showAlert('loginAlert', 'error', 'Cảnh báo: Bạn cần tích "Tôi đồng ý nếu tôi vote cho người khác tôi sẽ bị block mã số vĩnh viễn".');
+        showAlert('loginAlert', 'error', 'Cảnh báo: Bạn cần tích "Đồng ý điều khoản nếu vote cho người khác ngoài UPRIZE sẽ bị block mã số".');
         return;
       }
 
@@ -672,13 +575,11 @@
           code: code,
           mode: selectedMode,
           zalo: zalo,
-          threadsName: threadsName,
           agreedTerms: true,
           clientId: getClientId()
         });
         if (data.ok) {
           data.zalo = zalo;
-          data.threadsName = threadsName;
           data.agreedTerms = true;
           enterApp(data);
         } else if (data.lockedUntil) {
@@ -706,7 +607,6 @@
           action: 'get_mail',
           code: currentUser.code,
           zalo: currentUser.zalo || '',
-          threadsName: currentUser.threadsName || '',
           agreedTerms: true,
           pool: document.getElementById('pool').value,
           quantity: Number(document.getElementById('qty').value)
