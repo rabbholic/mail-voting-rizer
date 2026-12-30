@@ -6,25 +6,25 @@
   <title>Hệ thống phát Mail Voting - RIZER</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-paper: #fbfaf6;
       --grid-line: rgba(148, 163, 184, 0.16);
-      --navy: #1e3a8a;
-      --navy-soft: #2b4570;
+      --navy: #0f2557;
+      --navy-soft: #1e3a8a;
       --baby-blue: #cfe5fb;
       --baby-blue-light: #e6f2ff;
       --baby-blue-border: #93c5fd;
       --pink-start: #fbcfe8;
       --pink-end: #f9a8d4;
-      --plum: #881337;
+      --plum: #700d2d;
       --cream: #fffdf9;
-      --text: #1e293b;
-      --muted: #64748b;
+      --text: #0f172a;
+      --muted: #334155;
       --danger: #dc2626;
       --danger-bg: #fef2f2;
-      --success: #16a34a;
+      --success: #15803d;
       --success-bg: #f0fdf4;
     }
 
@@ -32,7 +32,8 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Quicksand", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
     html, body {
@@ -76,7 +77,7 @@
     .top-banner {
       position: relative;
       text-align: center;
-      font-weight: 700;
+      font-weight: 800;
       font-size: clamp(0.92rem, 3.6vw, 1.02rem);
       line-height: 1.45;
       color: var(--navy);
@@ -115,7 +116,7 @@
       text-align: center;
       background: linear-gradient(95deg, #fce7f3 0%, var(--pink-start) 45%, var(--pink-end) 100%);
       color: var(--plum);
-      font-weight: 600;
+      font-weight: 700;
       font-size: clamp(0.83rem, 3.2vw, 0.9rem);
       line-height: 1.48;
       padding: 13px 26px;
@@ -128,7 +129,7 @@
     }
 
     .notice-banner strong {
-      font-weight: 700;
+      font-weight: 800;
     }
 
     /* ========== 3. KHUNG CHÍNH KẸP GIẤY (SCRAPBOOK) ========== */
@@ -198,6 +199,7 @@
     .mode-btn.active {
       background: #ffffff;
       color: var(--navy);
+      font-weight: 800;
       border: 1.5px solid var(--baby-blue-border);
       box-shadow: 0 2px 6px rgba(30, 58, 138, 0.08);
     }
@@ -212,13 +214,13 @@
       font-size: 0.88rem;
       font-weight: 700;
       margin-bottom: 7px;
-      color: var(--navy-soft);
+      color: var(--navy);
     }
 
     input, select, textarea {
       width: 100%;
       padding: 11px 14px;
-      border: 1.8px solid #cbd5e1;
+      border: 1.8px solid #94a3b8;
       border-radius: 12px;
       font-size: 0.93rem;
       font-weight: 600;
@@ -229,8 +231,8 @@
 
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: #60a5fa;
-      box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.35);
+      border-color: var(--navy-soft);
+      box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.4);
     }
 
     textarea {
@@ -255,8 +257,8 @@
     .code-input::placeholder {
       text-transform: none;
       letter-spacing: 0.02em;
-      font-weight: 500;
-      color: #94a3b8;
+      font-weight: 600;
+      color: #64748b;
     }
 
     .terms-row {
@@ -265,7 +267,7 @@
       gap: 10px;
       font-size: 0.84rem;
       line-height: 1.48;
-      color: #334155;
+      color: var(--text);
       cursor: pointer;
       margin-bottom: 18px;
       font-weight: 600;
@@ -285,13 +287,14 @@
       position: relative;
       width: 100%;
       font-size: 0.95rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--navy);
       background: linear-gradient(180deg, #e0effe 0%, #c6e0fa 100%);
       border: 2px solid var(--navy-soft);
       border-radius: 999px;
       padding: 12px 34px;
       cursor: pointer;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
       box-shadow: 0 4px 0 #7da8d6, 0 5px 10px rgba(30, 58, 138, 0.12);
       transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
     }
@@ -368,7 +371,7 @@
       background: var(--baby-blue);
       color: var(--navy);
       border: 1.5px solid var(--navy-soft);
-      font-weight: 700;
+      font-weight: 800;
       padding: 2px 10px;
       border-radius: 999px;
       letter-spacing: 0.06em;
@@ -387,12 +390,12 @@
 
     .btn-logout {
       background: #ffffff;
-      color: #475569;
-      border: 1.5px solid #cbd5e1;
+      color: var(--muted);
+      border: 1.5px solid #94a3b8;
       padding: 6px 11px;
       border-radius: 9px;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -412,12 +415,12 @@
       justify-content: space-between;
       align-items: center;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       gap: 6px;
     }
 
     .stock-count {
-      font-weight: 700;
+      font-weight: 800;
       color: var(--navy);
       background: var(--baby-blue-light);
       padding: 2px 9px;
@@ -457,6 +460,7 @@
     .tab-btn.active {
       background: #ffffff;
       color: var(--navy);
+      font-weight: 800;
       border: 1.5px solid var(--baby-blue-border);
       box-shadow: 0 2px 6px rgba(30, 58, 138, 0.08);
     }
@@ -484,6 +488,7 @@
     .result-header h3 {
       font-size: 0.95rem;
       color: var(--navy);
+      font-weight: 800;
     }
 
     .result-actions {
@@ -529,19 +534,21 @@
       text-align: left;
       border-bottom: 1px solid #e2e8f0;
       word-break: break-all;
+      font-weight: 600;
     }
 
     th {
       background: #eff6ff;
       color: var(--navy);
-      font-weight: 700;
+      font-weight: 800;
     }
 
     tr:last-child td { border-bottom: none; }
 
     .hist-meta {
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       color: var(--muted);
+      font-weight: 600;
       display: block;
       margin-top: 2px;
     }
@@ -550,12 +557,14 @@
       text-align: center;
       color: var(--muted);
       font-size: 0.88rem;
+      font-weight: 600;
       padding: 18px 10px;
     }
 
     .note-warning {
       margin-top: 10px;
       font-size: 0.84rem;
+      font-weight: 600;
       color: #b45309;
       background: #fffbeb;
       border: 1px solid #fde68a;
@@ -563,7 +572,7 @@
       border-radius: 8px;
     }
 
-    /* ========== FOOTER 2 NÚT TRACKER (2 ĐINH TÁN) ========== */
+    /* ========== FOOTER 2 NÚT TRACKER (2 ĐINH TÁN - CÁCH 1) ========== */
     .footer-support {
       text-align: center;
       font-size: 0.8rem;
@@ -586,15 +595,17 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      padding: 9px 20px;
+      padding: 9px 18px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       border: 1.8px solid var(--navy-soft);
       color: var(--navy);
-      font-size: clamp(0.68rem, 2.7vw, 0.78rem);
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 800;
       text-decoration: none;
-      white-space: nowrap;
+      text-align: center;
+      line-height: 1.25;
+      white-space: normal;
       box-shadow: 0 3px 0 #93c5fd;
       transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
     }
@@ -638,11 +649,15 @@
     }
 
     @media (max-width: 420px) {
-      .footer-links { gap: 7px; }
-      .footer-pill {
-        padding: 8px 16px;
-        font-size: clamp(0.64rem, 2.6vw, 0.74rem);
+      .footer-links {
+        gap: 8px;
       }
+      .footer-pill {
+        padding: 8px 18px;
+        font-size: 0.72rem;
+      }
+      .footer-pill::before { left: 7px; }
+      .footer-pill::after { right: 7px; }
     }
   </style>
 </head>
@@ -662,7 +677,7 @@
       <div class="card-wrap">
         <svg class="paperclip-svg" viewBox="0 0 36 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M12 18V46C12 52.6274 17.3726 58 24 58C30.6274 58 34 52.6274 34 46V12C34 6.47715 29.5228 2 24 2C18.4772 2 14 6.47715 14 12V42C14 45.3137 16.6863 48 20 48C23.3137 48 26 45.3137 26 42V18"
-            stroke="#2b4570" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            stroke="#1e3a8a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
 
         <div class="card">
@@ -721,7 +736,7 @@
       <div class="card-wrap">
         <svg class="paperclip-svg" viewBox="0 0 36 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M12 18V46C12 52.6274 17.3726 58 24 58C30.6274 58 34 52.6274 34 46V12C34 6.47715 29.5228 2 24 2C18.4772 2 14 6.47715 14 12V42C14 45.3137 16.6863 48 20 48C23.3137 48 26 45.3137 26 42V18"
-            stroke="#2b4570" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            stroke="#1e3a8a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
 
         <div class="card">
