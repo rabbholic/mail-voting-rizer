@@ -423,10 +423,11 @@
       font-weight: 800;
       color: var(--navy);
       background: var(--baby-blue-light);
-      padding: 2px 9px;
+      padding: 2px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
       flex: 0 0 auto;
+      white-space: nowrap;
     }
 
     .stock-count.empty {
@@ -915,13 +916,22 @@
       if (!stock) return;
       const set = (id, val) => {
         const el = document.getElementById(id);
-        el.textContent = val;
-        el.classList.toggle('empty', Number(val) <= 0);
+        if (val && typeof val === 'object') {
+          const used = Number(val.used ?? 0);
+          const total = Number(val.total ?? 0);
+          const available = Number(val.available ?? Math.max(0, total - used));
+          el.textContent = `${used}/${total}`;
+          el.classList.toggle('empty', available <= 0);
+        } else {
+          const num = Number(val ?? 0);
+          el.textContent = String(num);
+          el.classList.toggle('empty', num <= 0);
+        }
       };
-      set('st-24h', stock['Mail 24h'] ?? 0);
-      set('st-1lan', stock['Mail 1 lần'] ?? 0);
-      set('st-vv', stock['Mail VV (grp vote)'] ?? 0);
-      set('st-7ngay', stock['Mail 7 ngày (grp vote)'] ?? 0);
+      set('st-24h', stock['Mail 24h']);
+      set('st-1lan', stock['Mail 1 lần']);
+      set('st-vv', stock['Mail VV (grp vote)']);
+      set('st-7ngay', stock['Mail 7 ngày (grp vote)']);
     }
 
     async function refreshAllData() {
