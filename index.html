@@ -3,992 +3,592 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hệ thống phát Mail Voting - RIZER</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Nhận Mail Vote UPRIZE - Tài Nguyên Của RIZER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-top: #dceeff;
-      --bg-mid: #eef7ff;
-      --bg-bottom: #f7fbff;
-      --card: #ffffff;
-      --primary: #2563eb;
-      --primary-soft: #e0f2fe;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #bfdbfe;
-      --danger: #dc2626;
-      --danger-bg: #fef2f2;
-      --success: #16a34a;
-      --success-bg: #f0fdf4;
-      --radius: 20px;
+      --bg-paper: #fbfaf6;
+      --grid-line: rgba(148, 163, 184, 0.16);
+      --navy: #1e3a8a;
+      --navy-soft: #2b4570;
+      --baby-blue: #cfe5fb;
+      --baby-blue-light: #e6f2ff;
+      --baby-blue-border: #93c5fd;
+      --pink-start: #fbcfe8;
+      --pink-end: #f9a8d4;
+      --plum: #881337;
+      --cream: #fffdf9;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    html, body {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
     }
 
     body {
-      background:
-        radial-gradient(ellipse 260px 95px at 10% 14%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 72%),
-        radial-gradient(ellipse 320px 110px at 90% 18%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 74%),
-        radial-gradient(ellipse 300px 100px at 16% 86%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0) 72%),
-        radial-gradient(ellipse 340px 120px at 88% 92%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 75%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
-      color: var(--text);
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text-main);
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
-      padding: 24px 14px 36px;
+      padding: 28px 14px 40px;
     }
 
-    .container {
+    .app-wrap {
       width: 100%;
-      max-width: 470px;
-      margin: 0 auto;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* ========== 1. BANNER MẪU 1 (KHUNG LỆCH VẼ TAY) ========== */
+    .banner-top {
       position: relative;
-      z-index: 1;
-    }
-
-    .container.wide {
-      max-width: 580px;
-    }
-
-    /* Banner tài nguyên gọn đẹp */
-    .top-banner {
-      background: linear-gradient(180deg, #2563eb 0%, #3b82f6 100%);
-      color: #fff;
       text-align: center;
-      font-weight: 800;
-      font-size: clamp(0.92rem, 3.6vw, 1.03rem);
+      padding: 16px 22px;
+      margin: 0 4px;
+    }
+
+    .banner-top::before {
+      content: "";
+      position: absolute;
+      inset: 6px -2px -2px 6px;
+      background: linear-gradient(135deg, #c9e2fb 0%, #dceeff 100%);
+      border-radius: 18px 22px 16px 24px / 22px 16px 20px 18px;
+      z-index: 0;
+    }
+
+    .banner-top::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 2.2px solid var(--navy-soft);
+      border-radius: 22px 16px 20px 18px / 18px 22px 16px 20px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .banner-top h1 {
+      position: relative;
+      z-index: 2;
+      font-size: 15.5px;
+      line-height: 1.4;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+
+    /* ========== 2. WASHI TAPE CẢNH BÁO HỒNG PHẤN OMBRE ========== */
+    .washi-alert {
+      position: relative;
+      background: linear-gradient(95deg, #fce7f3 0%, var(--pink-start) 45%, var(--pink-end) 100%);
+      color: var(--plum);
+      text-align: center;
+      font-size: 13.5px;
       line-height: 1.45;
-      padding: 15px 16px;
-      border-radius: 14px;
-      margin-bottom: 11px;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
-      letter-spacing: 0.01em;
-    }
-
-    /* Banner cảnh báo hồng san hô pastel, không chuông */
-    .notice-banner {
-      text-align: center;
-      background: linear-gradient(135deg, #fecdd3 0%, #fda4af 100%);
-      color: #881337;
-      border: 1px solid rgba(225, 29, 72, 0.22);
       font-weight: 600;
-      font-size: clamp(0.84rem, 3.2vw, 0.91rem);
-      line-height: 1.48;
-      padding: 12px 16px;
-      border-radius: 14px;
-      margin-bottom: 22px;
-      box-shadow: 0 6px 16px rgba(251, 113, 133, 0.2);
+      padding: 13px 26px;
+      margin: 0 2px;
+      clip-path: polygon(
+        0% 4%, 2.5% 18%, 0.5% 35%, 2.8% 52%, 0.2% 68%, 2.4% 85%, 0.5% 100%,
+        99.5% 98%, 97.2% 84%, 99.6% 68%, 97.5% 50%, 99.8% 34%, 97.3% 16%, 99.5% 2%
+      );
+      box-shadow: 0 3px 8px rgba(136, 19, 55, 0.08);
     }
 
-    /* Khung chính viền ombre xanh - tím + mây nhỏ & sao mảnh */
-    .card-wrap {
+    .washi-alert strong {
+      font-weight: 700;
+    }
+
+    /* ========== 3. KHUNG CHÍNH KẸP GIẤY (SCRAPBOOK) ========== */
+    .paper-card-wrap {
       position: relative;
-      border-radius: var(--radius);
-      padding: 2.5px;
-      background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 48%, #4f46e5 100%);
-      box-shadow: 0 14px 32px rgba(59, 130, 246, 0.16);
+      margin-top: 12px;
+      padding: 0 4px;
     }
 
-    .card-cloud {
+    /* Lớp giấy chồng lệch phía sau */
+    .paper-card-wrap::before {
+      content: "";
       position: absolute;
-      top: -17px;
-      right: 22px;
-      width: 96px;
-      height: 24px;
-      pointer-events: none;
-      z-index: 3;
+      inset: 4px -2px -6px 6px;
+      background: #f1f5f9;
+      border: 2px solid var(--navy-soft);
+      border-radius: 10px 14px 12px 10px;
+      transform: rotate(1.1deg);
+      z-index: 0;
     }
 
-    .card-sparkle-l,
-    .card-sparkle-r {
-      position: absolute;
-      pointer-events: none;
-      z-index: 3;
-    }
-    .card-sparkle-l { top: 82px; left: -14px; width: 24px; height: 24px; }
-    .card-sparkle-r { bottom: 62px; right: -14px; width: 24px; height: 24px; }
-
-    .card {
-      background: var(--card);
-      border-radius: calc(var(--radius) - 2.5px);
-      padding: 20px 18px;
+    .paper-card {
       position: relative;
       z-index: 1;
+      background: var(--cream);
+      border: 2.2px solid var(--navy-soft);
+      border-radius: 12px 10px 14px 11px;
+      padding: 28px 20px 24px;
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.06);
     }
 
-    .mode-switch {
+    /* Kẹp giấy vẽ tay bằng SVG siêu nhẹ */
+    .paperclip-svg {
+      position: absolute;
+      top: -26px;
+      left: 18px;
+      width: 34px;
+      height: 58px;
+      z-index: 3;
+      pointer-events: none;
+      transform: rotate(-8deg);
+    }
+
+    /* ========== TABS CHỌN LOẠI MAIL ========== */
+    .tab-group {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr 1fr;
       gap: 6px;
-      background: #e6f0ff;
+      background: var(--baby-blue-light);
+      border: 1.5px solid #bfdbfe;
       padding: 5px;
-      border-radius: 13px;
+      border-radius: 14px;
       margin-bottom: 18px;
     }
 
-    .mode-btn {
-      border: none;
-      background: transparent;
-      color: #475569;
+    .tab-btn {
+      font-family: inherit;
+      font-size: 13.5px;
       font-weight: 700;
-      font-size: 0.86rem;
-      line-height: 1.3;
-      padding: 11px 8px;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      padding: 10px 8px;
       border-radius: 10px;
       cursor: pointer;
+      line-height: 1.3;
+      transition: all 0.2s ease;
     }
 
-    .mode-btn.active {
-      background: #fff;
-      color: var(--primary);
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.14);
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1.5px solid var(--baby-blue-border);
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.08);
     }
 
-    .form-group { margin-bottom: 15px; }
-    label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 7px; color: #1e293b; }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 11.5px 14px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 11px;
-      font-size: 0.94rem;
-      color: var(--text);
-      background: #fff;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
-    }
-    textarea { min-height: 110px; resize: vertical; }
-
-    .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-
-    .code-input {
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
+    /* ========== FORM NHẬP MÃ ========== */
+    .form-label {
+      display: block;
+      font-size: 13.5px;
       font-weight: 700;
-      text-align: center;
-      font-size: 1.02rem;
-    }
-    .code-input::placeholder {
-      text-transform: none;
-      letter-spacing: 0.02em;
-      font-weight: 500;
-      color: #94a3b8;
+      color: var(--navy-soft);
+      margin-bottom: 7px;
     }
 
-    .terms-row {
+    .input-box {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 1.8px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      margin-bottom: 14px;
+    }
+
+    .input-box:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.35);
+    }
+
+    .checkbox-row {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      font-size: 0.86rem;
-      line-height: 1.48;
-      color: #334155;
-      cursor: pointer;
-      margin-bottom: 18px;
-      font-weight: 500;
-    }
-    .terms-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      flex: 0 0 auto;
-      accent-color: #2563eb;
-      cursor: pointer;
-    }
-
-    .btn {
-      width: 100%;
-      border: none;
-      background: linear-gradient(180deg, #2563eb 0%, #3b82f6 100%);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.96rem;
-      padding: 13px;
-      border-radius: 12px;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
-    }
-    .btn:hover { filter: brightness(1.04); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; box-shadow: none; }
-
-    .alert { margin-top: 12px; padding: 12px 14px; border-radius: 10px; font-size: 0.88rem; line-height: 1.45; display: none; }
-    .alert.show { display: block; }
-    .alert.error { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
-    .alert.success { background: var(--success-bg); color: var(--success); border: 1px solid #bbf7d0; }
-
-    .user-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1.5px solid #bfdbfe;
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
-      font-size: 0.88rem;
-    }
-    .user-bar-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .user-code-badge {
-      background: linear-gradient(135deg, #2563eb, #4f46e5);
-      color: #fff;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.08em;
-    }
-    .btn-refresh {
-      background: #e0f2fe;
-      color: #1d4ed8;
-      border: 1px solid #bae6fd;
-      padding: 6px 11px;
-      border-radius: 9px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-logout {
-      background: #fff;
-      color: #475569;
-      border: 1px solid #cbd5e1;
-      padding: 6px 11px;
-      border-radius: 9px;
-      font-size: 0.82rem;
+      gap: 9px;
+      font-size: 13px;
+      line-height: 1.45;
       font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 18px;
       cursor: pointer;
     }
 
-    .stock-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-    .stock-item {
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid #bfdbfe;
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.83rem;
-      gap: 6px;
-    }
-    .stock-count { font-weight: 700; color: #1d4ed8; background: #e0f2fe; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; flex: 0 0 auto; }
-    .stock-count.empty { color: var(--danger); background: var(--danger-bg); }
-
-    .tabs { display: flex; gap: 6px; background: #e2eeff; padding: 5px; border-radius: 999px; margin-bottom: 14px; }
-    .tab-btn { flex: 1; border: none; background: transparent; color: #334155; font-weight: 700; font-size: 0.86rem; padding: 10px 6px; border-radius: 999px; cursor: pointer; }
-    .tab-btn.active { background: #fff; color: var(--primary); box-shadow: 0 2px 8px rgba(37, 99, 235, 0.16); }
-
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    .result-box { margin-top: 18px; display: none; }
-    .result-box.show { display: block !important; }
-    .result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
-    .result-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-outline { background: var(--primary-soft); color: var(--primary); border: 1px solid #bae6fd; padding: 7px 12px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; cursor: pointer; }
-    .btn-txt { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
-
-    .mail-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; table-layout: fixed; }
-    th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid #e2e8f0; word-break: break-all; }
-    th { background: #eff6ff; color: #1e40af; font-weight: 700; }
-    tr:last-child td { border-bottom: none; }
-
-    .hist-meta { font-size: 0.74rem; color: var(--muted); display: block; margin-top: 2px; }
-    .hist-empty { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 18px 10px; }
-    .note-warning { margin-top: 10px; font-size: 0.85rem; color: #b45309; background: #fffbeb; border: 1px solid #fde68a; padding: 8px 12px; border-radius: 8px; }
-
-    .footer-support {
-      text-align: center;
-      font-size: 0.8rem;
-      color: #64748b;
-      margin-top: 18px;
-      line-height: 1.5;
+    .checkbox-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--navy);
+      flex-shrink: 0;
+      cursor: pointer;
     }
 
-    /* Luôn xếp 2 nút nằm ngang cạnh nhau 50/50 trên cả Web & Mobile */
-    .footer-links {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .footer-pill {
+    /* ========== 4. NÚT BẤM 2 ĐINH TÁN ========== */
+    .rivet-btn {
+      position: relative;
+      width: 100%;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+      background: linear-gradient(180deg, #e0effe 0%, #c6e0fa 100%);
+      border: 2px solid var(--navy-soft);
+      border-radius: 999px;
+      padding: 12px 34px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #7da8d6, 0 5px 10px rgba(30, 58, 138, 0.12);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      padding: 9px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1.5px solid #93c5fd;
-      color: #1e3a8a;
-      font-size: clamp(0.7rem, 2.9vw, 0.82rem);
-      font-weight: 700;
       text-decoration: none;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.12);
-      backdrop-filter: blur(6px);
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .footer-pill:hover {
-      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
-      border-color: transparent;
-      color: #fff;
-      transform: translateY(-1px);
-      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.24);
+    .rivet-btn::before,
+    .rivet-btn::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #93c5fd;
+      border: 1.5px solid var(--navy-soft);
     }
 
-    .footer-pill svg {
-      width: 12px;
-      height: 12px;
-      flex: 0 0 auto;
+    .rivet-btn::before {
+      left: 14px;
     }
 
-    .hidden { display: none !important; }
-
-    @media (max-width: 480px) {
-      body { padding: 18px 12px 32px; justify-content: flex-start; }
-      .row-2 { grid-template-columns: 1fr; }
-      .card { padding: 18px 15px; }
-      .card-sparkle-l { left: -9px; width: 20px; height: 20px; }
-      .card-sparkle-r { right: -9px; width: 20px; height: 20px; }
-      .card-cloud { right: 16px; width: 82px; top: -15px; }
-      .mode-btn { font-size: 0.82rem; padding: 10px 6px; }
+    .rivet-btn::after {
+      right: 14px;
     }
 
-    @media (max-width: 420px) {
-      .footer-links {
-        gap: 6px;
-      }
-      .footer-pill {
-        padding: 8px 6px;
-        gap: 3px;
-        font-size: clamp(0.66rem, 2.85vw, 0.76rem);
-      }
+    .rivet-btn:hover {
+      background: linear-gradient(180deg, #d6ebfe 0%, #b9daf9 100%);
+    }
+
+    .rivet-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #7da8d6, 0 2px 4px rgba(30, 58, 138, 0.12);
+    }
+
+    .rivet-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* ========== MÀN HÌNH 2: HIỂN THỊ KẾT QUẢ MAIL ========== */
+    .hidden {
+      display: none !important;
+    }
+
+    .result-box {
+      margin-top: 6px;
+      background: #f8fbff;
+      border: 1.5px dashed var(--baby-blue-border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .result-title {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .mail-item {
+      background: #ffffff;
+      border: 1.5px solid #dbeafe;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      word-break: break-all;
+    }
+
+    .copy-mini {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--baby-blue-light);
+      border: 1.5px solid var(--baby-blue-border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      color: var(--plum);
+      min-height: 18px;
+    }
+
+    .status-msg.success {
+      color: #166534;
+    }
+
+    .back-link {
+      display: block;
+      margin: 14px auto 0;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-soft);
+      background: transparent;
+      border: none;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* ========== FOOTER 2 NÚT TRACKER ========== */
+    .footer-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+      padding: 0 2px;
+    }
+
+    .footer-links .rivet-btn {
+      font-size: 12.2px;
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.92);
+      border-width: 1.8px;
+      box-shadow: 0 3px 0 #93c5fd;
+    }
+
+    .footer-links .rivet-btn::before {
+      left: 8px;
+      width: 5.5px;
+      height: 5.5px;
+    }
+
+    .footer-links .rivet-btn::after {
+      right: 8px;
+      width: 5.5px;
+      height: 5.5px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
   </style>
 </head>
 <body>
-  <div class="container" id="mainContainer">
-    <div class="top-banner">
-      ĐÂY LÀ TÀI NGUYÊN CỦA RIZER CHỈ PHỤC VỤ<br />VOTE CHO UPRIZE
-    </div>
+  <main class="app-wrap">
+    <!-- 1. Banner tài nguyên (Mẫu 1) -->
+    <header class="banner-top">
+      <h1>ĐÂY LÀ TÀI NGUYÊN CỦA RIZER CHỈ PHỤC VỤ<br />VOTE CHO UPRIZE</h1>
+    </header>
 
-    <div class="notice-banner">
+    <!-- 2. Washi tape cảnh báo hồng phấn ombre -->
+    <section class="washi-alert">
       Hãy liên hệ <strong>'earsonuprize'</strong> hoặc <strong>'banhcanhbotnang'</strong><br />
       để nhận mã và sử dụng web
-    </div>
+    </section>
 
-    <!-- MÀN HÌNH 1: CHỌN PHÂN LOẠI & XÁC THỰC -->
-    <div id="authScreen">
-      <div class="card-wrap">
-        <svg class="card-cloud" viewBox="0 0 120 30" fill="none" aria-hidden="true">
-          <path d="M12 28C12 20 18 16 26 17C30 8 44 5 54 13C62 7 76 9 81 17C92 15 104 20 106 28" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" fill="#ffffff"/>
-        </svg>
-        <svg class="card-sparkle-l" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <path d="M14 2C15.5 9.5 18.5 12.5 26 14C18.5 15.5 15.5 18.5 14 26C12.5 18.5 9.5 15.5 2 14C9.5 12.5 12.5 9.5 14 2Z" fill="#ffffff" stroke="#93c5fd" stroke-width="1.6" stroke-linejoin="round"/>
-        </svg>
-        <svg class="card-sparkle-r" viewBox="0 0 34 34" fill="none" aria-hidden="true">
-          <path d="M16 3C17.6 10.6 20.6 13.6 28.2 15.2C20.6 16.8 17.6 19.8 16 27.4C14.4 19.8 11.4 16.8 3.8 15.2C11.4 13.6 14.4 10.6 16 3Z" fill="#ffffff" stroke="#818cf8" stroke-width="1.6" stroke-linejoin="round"/>
-        </svg>
+    <!-- 3. Khung chính kẹp giấy -->
+    <section class="paper-card-wrap">
+      <!-- Kẹp giấy góc trái -->
+      <svg class="paperclip-svg" viewBox="0 0 36 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 18V46C12 52.6274 17.3726 58 24 58C30.6274 58 34 52.6274 34 46V12C34 6.47715 29.5228 2 24 2C18.4772 2 14 6.47715 14 12V42C14 45.3137 16.6863 48 20 48C23.3137 48 26 45.3137 26 42V18"
+          stroke="#2b4570" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
 
-        <div class="card">
-          <div class="mode-switch">
-            <button type="button" class="mode-btn active" id="mode24hBtn" onclick="selectMode('24h')">Mail 24h / 1 lần</button>
-            <button type="button" class="mode-btn" id="modeVvBtn" onclick="selectMode('vv')">Mail vĩnh viễn<br />(group vote)</button>
+      <div class="paper-card">
+        <!-- Màn hình 1: Nhập mã -->
+        <div id="screen-login">
+          <div class="tab-group">
+            <button type="button" class="tab-btn active" data-mode="24h">Mail 24h / 1 lần</button>
+            <button type="button" class="tab-btn" data-mode="group">Mail vĩnh viễn<br />(group vote)</button>
           </div>
 
-          <div class="form-group hidden" id="zaloFieldGroup">
-            <label for="zaloInput">Tên Zalo</label>
-            <input type="text" id="zaloInput" placeholder="Nhập tên Zalo đã đăng ký với admin" autocomplete="off" />
+          <form id="access-form">
+            <label class="form-label" for="access-code">Mã số được cung cấp bởi admin</label>
+            <input
+              id="access-code"
+              class="input-box"
+              type="text"
+              placeholder="Ví dụ: 1234"
+              autocomplete="off"
+              required
+            />
+
+            <label class="checkbox-row" for="agree-terms">
+              <input id="agree-terms" type="checkbox" />
+              <span>Đồng ý điều khoản nếu vote cho người khác ngoài UPRIZE sẽ bị block mã số</span>
+            </label>
+
+            <button type="submit" id="submit-btn" class="rivet-btn">Xác nhận &amp; chọn mail</button>
+          </form>
+
+          <p id="login-status" class="status-msg"></p>
+        </div>
+
+        <!-- Màn hình 2: Hiển thị mail -->
+        <div id="screen-result" class="hidden">
+          <div class="result-box">
+            <div class="result-title" id="result-heading">Danh sách mail của bạn</div>
+            <div id="mail-list"></div>
           </div>
 
-          <div class="form-group">
-            <label for="loginCode">Mã số được cung cấp bởi admin</label>
-            <input type="text" id="loginCode" class="code-input" maxlength="10" placeholder="Ví dụ: 1234" autocomplete="off" />
-          </div>
-
-          <label class="terms-row" for="agreeTerms">
-            <input type="checkbox" id="agreeTerms" />
-            <span>Đồng ý điều khoản nếu vote cho người khác ngoài UPRIZE sẽ bị block mã số</span>
-          </label>
-
-          <button class="btn" id="btnLogin" onclick="doLogin()">Xác nhận &amp; chọn mail</button>
-          <div class="alert" id="loginAlert"></div>
+          <p id="result-status" class="status-msg success"></p>
+          <button type="button" id="back-btn" class="back-link">Quay lại màn hình nhập mã</button>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- MÀN HÌNH 2: KHO MAIL, LỊCH SỬ & BÁO LỖI -->
-    <div id="appScreen" class="hidden">
-      <div class="user-bar">
-        <div>
-          <strong id="dispName"></strong>
-          <span class="user-code-badge" id="dispCode"></span>
-        </div>
-        <div class="user-bar-actions">
-          <button type="button" class="btn-refresh" id="btnRefreshData" onclick="refreshAllData()">Tải lại dữ liệu</button>
-          <button type="button" class="btn-logout" onclick="logout()">Đổi mã / Đăng xuất</button>
-        </div>
-      </div>
-
-      <div class="stock-bar">
-        <div class="stock-item"><span>Mail 24h</span><span class="stock-count" id="st-24h">...</span></div>
-        <div class="stock-item"><span>Mail 1 lần</span><span class="stock-count" id="st-1lan">...</span></div>
-        <div class="stock-item"><span>Mail vĩnh viễn (group vote)</span><span class="stock-count" id="st-vv">...</span></div>
-        <div class="stock-item"><span>Mail 7 ngày (group vote)</span><span class="stock-count" id="st-7ngay">...</span></div>
-      </div>
-
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="get">Nhận Mail</button>
-        <button class="tab-btn" data-tab="history">Lịch sử</button>
-        <button class="tab-btn" data-tab="report">Báo Lỗi</button>
-      </div>
-
-      <div class="card-wrap">
-        <div class="card">
-          <div class="tab-panel active" id="tab-get">
-            <div class="row-2">
-              <div class="form-group">
-                <label for="pool">Loại mail</label>
-                <select id="pool"></select>
-              </div>
-              <div class="form-group">
-                <label for="qty">Số lượng mail mong muốn</label>
-                <select id="qty"></select>
-              </div>
-            </div>
-
-            <button class="btn" id="btnGet" onclick="getMail()">Lấy Mail Vote</button>
-            <div class="alert" id="getAlert"></div>
-
-            <div class="result-box" id="resultBox">
-              <div class="result-header">
-                <h3 id="resultTitle">Danh sách mail của bạn</h3>
-                <div class="result-actions">
-                  <button class="btn-outline" onclick="copyAllMails()">Copy tất cả</button>
-                  <button class="btn-outline btn-txt" onclick="downloadMailsTxt()">Tải file .txt</button>
-                </div>
-              </div>
-              <div class="mail-table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th style="width:40px;">#</th>
-                      <th style="width:55%;">Mail</th>
-                      <th>Mật khẩu</th>
-                    </tr>
-                  </thead>
-                  <tbody id="resultBody"></tbody>
-                </table>
-              </div>
-              <div class="note-warning" id="resultNote" style="display:none;"></div>
-            </div>
-          </div>
-
-          <div class="tab-panel" id="tab-history">
-            <div class="result-header">
-              <h3 id="histTitle">Lịch sử nhận mail</h3>
-              <div class="result-actions">
-                <button class="btn-outline" onclick="loadHistory()">Tải lại</button>
-                <button class="btn-outline" onclick="copyHistoryMails()">Copy tất cả</button>
-                <button class="btn-outline btn-txt" onclick="downloadHistoryTxt()">Tải .txt</button>
-              </div>
-            </div>
-            <div class="alert" id="histAlert"></div>
-            <div id="histContainer" class="mail-table-wrap" style="display:none;">
-              <table>
-                <thead>
-                  <tr>
-                    <th style="width:36px;">#</th>
-                    <th style="width:54%;">Mail / Loại / Giờ nhận</th>
-                    <th>Mật khẩu</th>
-                  </tr>
-                </thead>
-                <tbody id="histBody"></tbody>
-              </table>
-            </div>
-            <div id="histEmpty" class="hist-empty">Bấm "Tải lại" để xem lịch sử mail đã nhận.</div>
-          </div>
-
-          <div class="tab-panel" id="tab-report">
-            <div class="row-2">
-              <div class="form-group">
-                <label for="errPool">Loại mail bị lỗi</label>
-                <select id="errPool">
-                  <option value="Mail 24h">Mail 24h</option>
-                  <option value="Mail 1 lần">Mail 1 lần</option>
-                  <option value="Mail VV (grp vote)">Mail vĩnh viễn (group vote)</option>
-                  <option value="Mail 7 ngày (grp vote)">Mail 7 ngày (group vote)</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="errReason">Lý do lỗi</label>
-                <select id="errReason">
-                  <option value="Sai mật khẩu">Sai mật khẩu</option>
-                  <option value="Bắt xác minh số điện thoại / Captcha">Bắt xác minh số điện thoại / Captcha</option>
-                  <option value="Tài khoản bị khóa">Tài khoản bị khóa</option>
-                  <option value="Đã được vote trước đó">Đã được vote trước đó</option>
-                  <option value="Lỗi khác">Lỗi khác</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="errEmails">Danh sách mail lỗi (mỗi dòng 1 mail)</label>
-              <textarea id="errEmails" placeholder="email1@domain.com&#10;email2@domain.com"></textarea>
-            </div>
-
-            <button class="btn" id="btnReport" onclick="reportError()">Gửi Báo Lỗi</button>
-            <div class="alert" id="errAlert"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-support">
-      <div class="footer-links">
-        <a class="footer-pill" href="LINK_TRACKER_VOTING_CUA_BA" target="_blank" rel="noopener noreferrer">
-          <span>UPRIZE Tracker Voting</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17L17 7"/><path d="M8 7h9v9"/>
-          </svg>
-        </a>
-        <a class="footer-pill" href="https://eyesonuprize.github.io/UPRIZE-Streaming-Tracker/" target="_blank" rel="noopener noreferrer">
-          <span>UPRIZE Tracker Streaming</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17L17 7"/><path d="M8 7h9v9"/>
-          </svg>
-        </a>
-      </div>
-      Nếu cần hỗ trợ liên hệ earsonuprize hoặc banhcanhbotnang
-    </div>
-  </div>
+    <!-- 4. Footer 2 nút Tracker -->
+    <footer class="footer-links">
+      <a class="rivet-btn" href="#" target="_blank" rel="noopener noreferrer">UPRIZE Tracker Voting ↗</a>
+      <a class="rivet-btn" href="#" target="_blank" rel="noopener noreferrer">UPRIZE Tracker Streaming ↗</a>
+    </footer>
+    <p class="footer-note">Nếu cần hỗ trợ liên hệ earsonuprize hoặc banhcanhbotnang</p>
+  </main>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbxrF99LI1ZjG7tN9YODukYeW1xu-zVfLoGiSHrGN0P35gsAiDwel1B4FXVsFcz8ksaY/exec';
+    const API_URL = "https://script.google.com/macros/s/AKfycbxrF99LI1ZjG7tN9YODukYeW1xu-zVfLoGiSHrGN0P35gsAiDwel1B4FXVsFcz8ksaY/exec";
 
-    let selectedMode = '24h';
-    let currentUser = null;
-    let lastIssuedItems = [];
-    let lastPoolName = 'mail';
-    let historyItems = [];
-    let historyLoaded = false;
-    let lockTimer = null;
+    let currentMode = "24h";
 
-    function selectMode(mode) {
-      selectedMode = mode;
-      document.getElementById('mode24hBtn').classList.toggle('active', mode === '24h');
-      document.getElementById('modeVvBtn').classList.toggle('active', mode === 'vv');
-      document.getElementById('zaloFieldGroup').classList.toggle('hidden', mode !== 'vv');
-      document.getElementById('loginAlert').classList.remove('show');
-    }
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const form = document.getElementById("access-form");
+    const codeInput = document.getElementById("access-code");
+    const agreeCheckbox = document.getElementById("agree-terms");
+    const submitBtn = document.getElementById("submit-btn");
+    const loginStatus = document.getElementById("login-status");
 
-    function formatPoolLabel(name) {
-      if (name === 'Mail VV (grp vote)') return 'Mail vĩnh viễn (group vote)';
-      if (name === 'Mail 7 ngày (grp vote)') return 'Mail 7 ngày (group vote)';
-      return name || 'mail';
-    }
+    const screenLogin = document.getElementById("screen-login");
+    const screenResult = document.getElementById("screen-result");
+    const mailList = document.getElementById("mail-list");
+    const resultHeading = document.getElementById("result-heading");
+    const resultStatus = document.getElementById("result-status");
+    const backBtn = document.getElementById("back-btn");
 
-    function getClientId() {
-      let id = localStorage.getItem('rz_client_id');
-      if (!id) {
-        id = 'C' + Math.random().toString(36).slice(2) + Date.now().toString(36);
-        localStorage.setItem('rz_client_id', id);
-      }
-      return id;
-    }
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        const target = btn.dataset.tab;
-        document.getElementById('tab-' + target).classList.add('active');
-        if (target === 'history' && !historyLoaded && currentUser) {
-          loadHistory();
-        }
+    // Chuyển tab
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMode = btn.dataset.mode;
+        loginStatus.textContent = "";
       });
     });
 
-    function showAlert(id, type, msg) {
-      const el = document.getElementById(id);
-      el.className = 'alert show ' + type;
-      el.textContent = msg;
-    }
+    // Xử lý xác nhận mã
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const code = codeInput.value.trim();
 
-    function renderStock(stock) {
-      if (!stock) return;
-      const set = (id, val) => {
-        const el = document.getElementById(id);
-        el.textContent = val;
-        el.classList.toggle('empty', Number(val) <= 0);
-      };
-      set('st-24h', stock['Mail 24h'] ?? 0);
-      set('st-1lan', stock['Mail 1 lần'] ?? 0);
-      set('st-vv', stock['Mail VV (grp vote)'] ?? 0);
-      set('st-7ngay', stock['Mail 7 ngày (grp vote)'] ?? 0);
-    }
-
-    async function refreshAllData() {
-      if (!currentUser) return;
-      const btn = document.getElementById('btnRefreshData');
-      const activeTab = document.querySelector('.tab-btn.active')?.dataset.tab || 'get';
-      btn.disabled = true;
-      btn.textContent = 'Đang tải...';
-      try {
-        const sep = API_URL.indexOf('?') === -1 ? '?' : '&';
-        const res = await fetch(`${API_URL}${sep}action=init&_t=${Date.now()}`);
-        const data = await res.json();
-        if (data && data.ok && data.stock) {
-          renderStock(data.stock);
-        }
-        historyLoaded = false;
-        if (activeTab === 'history') {
-          await loadHistory();
-        }
-        showAlert('getAlert', 'success', 'Đã cập nhật tồn kho mới nhất từ Sheet.');
-      } catch (e) {
-        showAlert('getAlert', 'error', 'Không thể tải lại dữ liệu, vui lòng thử lại.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Tải lại dữ liệu';
+      if (!code) {
+        loginStatus.textContent = "Vui lòng nhập mã số được cung cấp bởi admin.";
+        return;
       }
-    }
 
-    function startLockCountdown(untilMs) {
-      const btn = document.getElementById('btnLogin');
-      const alertEl = document.getElementById('loginAlert');
-      if (lockTimer) clearInterval(lockTimer);
-      localStorage.setItem('rz_login_lock_until', String(untilMs));
+      if (!agreeCheckbox.checked) {
+        loginStatus.textContent = "Vui lòng tích đồng ý điều khoản trước khi nhận mail.";
+        return;
+      }
 
-      const tick = () => {
-        const leftSec = Math.ceil((untilMs - Date.now()) / 1000);
-        if (leftSec <= 0) {
-          clearInterval(lockTimer);
-          localStorage.removeItem('rz_login_lock_until');
-          btn.disabled = false;
-          alertEl.classList.remove('show');
+      loginStatus.textContent = "Đang kiểm tra mã...";
+      submitBtn.disabled = true;
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code, mode: currentMode }),
+        });
+
+        const data = await res.json();
+
+        if (!data || data.error) {
+          loginStatus.textContent = (data && data.error) || "Mã không hợp lệ hoặc đã hết lượt.";
+          submitBtn.disabled = false;
           return;
         }
-        btn.disabled = true;
-        const h = Math.floor(leftSec / 3600);
-        const m = Math.floor((leftSec % 3600) / 60);
-        const s = leftSec % 60;
-        const fmt = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-        showAlert('loginAlert', 'error', `Bạn đã nhập sai quá 5 lần. Vui lòng thử lại sau ${fmt}`);
-      };
-      tick();
-      lockTimer = setInterval(tick, 1000);
-    }
 
-    function resetAppViews() {
-      lastIssuedItems = [];
-      historyItems = [];
-      historyLoaded = false;
-
-      document.getElementById('resultBox').classList.remove('show');
-      document.getElementById('resultBox').style.display = 'none';
-      document.getElementById('resultBody').innerHTML = '';
-
-      document.getElementById('histContainer').style.display = 'none';
-      document.getElementById('histBody').innerHTML = '';
-      document.getElementById('histEmpty').style.display = 'block';
-      document.getElementById('histEmpty').textContent = 'Bấm "Tải lại" để xem lịch sử mail đã nhận.';
-      document.getElementById('histTitle').textContent = 'Lịch sử nhận mail';
-      document.getElementById('histAlert').classList.remove('show');
-      document.getElementById('histAlert').textContent = '';
-
-      document.getElementById('getAlert').classList.remove('show');
-      document.getElementById('getAlert').textContent = '';
-      document.getElementById('errAlert').classList.remove('show');
-      document.getElementById('errAlert').textContent = '';
-
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'get'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-get'));
-    }
-
-    function enterApp(user) {
-      currentUser = user;
-      resetAppViews();
-
-      document.getElementById('mainContainer').classList.add('wide');
-      document.getElementById('authScreen').classList.add('hidden');
-      document.getElementById('appScreen').classList.remove('hidden');
-      document.getElementById('dispName').textContent = (user.threadName || ('Mã ' + user.code)) + ' ';
-      document.getElementById('dispCode').textContent = user.code;
-
-      const poolSel = document.getElementById('pool');
-      const qtySel = document.getElementById('qty');
-      if (user.role === 'vv') {
-        poolSel.innerHTML = `
-          <option value="Mail VV (grp vote)">Mail vĩnh viễn (group vote)</option>
-          <option value="Mail 7 ngày (grp vote)">Mail 7 ngày (group vote)</option>
-        `;
-        qtySel.innerHTML = `
-          <option value="10">10 mail</option>
-          <option value="20">20 mail</option>
-          <option value="30">30 mail</option>
-        `;
-      } else {
-        poolSel.innerHTML = `
-          <option value="Mail 24h">Mail 24h</option>
-          <option value="Mail 1 lần">Mail 1 lần</option>
-        `;
-        qtySel.innerHTML = `
-          <option value="5" selected>5 mail</option>
-          <option value="10">10 mail</option>
-          <option value="20">20 mail</option>
-          <option value="30">30 mail</option>
-          <option value="50">50 mail</option>
-          <option value="100">100 mail</option>
-        `;
+        renderMails(data.emails || []);
+        screenLogin.classList.add("hidden");
+        screenResult.classList.remove("hidden");
+        resultHeading.textContent =
+          currentMode === "24h"
+            ? "Mail 24h / 1 lần của bạn"
+            : "Mail vĩnh viễn (group vote)";
+        resultStatus.textContent = data.message || "";
+      } catch (err) {
+        loginStatus.textContent = "Không kết nối được máy chủ. Vui lòng thử lại sau.";
+      } finally {
+        submitBtn.disabled = false;
       }
-      renderStock(user.stock);
+    });
 
-      if (user.taken > 0) {
-        showAlert('getAlert', 'success', `Bạn đã lấy ${user.taken} mail trước đó.`);
+    function renderMails(emails) {
+      mailList.innerHTML = "";
+      if (!emails.length) {
+        mailList.innerHTML = "<p>Hiện chưa có mail khả dụng.</p>";
+        return;
       }
-    }
 
-    function logout() {
-      currentUser = null;
-      resetAppViews();
-      document.getElementById('mainContainer').classList.remove('wide');
-      document.getElementById('agreeTerms').checked = false;
-      document.getElementById('appScreen').classList.add('hidden');
-      document.getElementById('authScreen').classList.remove('hidden');
-    }
+      emails.forEach((mail) => {
+        const row = document.createElement("div");
+        row.className = "mail-item";
 
-    async function postApi(payload) {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
+        const span = document.createElement("span");
+        span.textContent = typeof mail === "string" ? mail : mail.email || "";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "copy-mini";
+        copyBtn.textContent = "Copy";
+        copyBtn.addEventListener("click", () => {
+          navigator.clipboard.writeText(span.textContent);
+          copyBtn.textContent = "Đã copy";
+          setTimeout(() => (copyBtn.textContent = "Copy"), 1500);
+        });
+
+        row.appendChild(span);
+        row.appendChild(copyBtn);
+        mailList.appendChild(row);
       });
-      return await res.json();
     }
 
-    async function doLogin() {
-      const code = document.getElementById('loginCode').value.trim().toUpperCase();
-      const zalo = document.getElementById('zaloInput').value.trim();
-      const agreed = document.getElementById('agreeTerms').checked;
-
-      document.getElementById('loginAlert').classList.remove('show');
-      if (selectedMode === 'vv' && !zalo) {
-        showAlert('loginAlert', 'error', 'Cảnh báo: Vui lòng nhập tên Zalo cho mục Mail vĩnh viễn (group vote).');
-        return;
-      }
-      if (!code) {
-        showAlert('loginAlert', 'error', 'Cảnh báo: Vui lòng nhập mã số được cung cấp bởi admin.');
-        return;
-      }
-      if (!agreed) {
-        showAlert('loginAlert', 'error', 'Cảnh báo: Bạn cần tích "Đồng ý điều khoản nếu vote cho người khác ngoài UPRIZE sẽ bị block mã số".');
-        return;
-      }
-
-      const btn = document.getElementById('btnLogin');
-      btn.disabled = true; btn.textContent = 'Đang kiểm tra...';
-      try {
-        const data = await postApi({
-          action: 'login',
-          code: code,
-          mode: selectedMode,
-          zalo: zalo,
-          agreedTerms: true,
-          clientId: getClientId()
-        });
-        if (data.ok) {
-          data.zalo = zalo;
-          data.agreedTerms = true;
-          enterApp(data);
-        } else if (data.lockedUntil) {
-          startLockCountdown(data.lockedUntil);
-        } else {
-          showAlert('loginAlert', 'error', data.message || 'Mã không đúng.');
-        }
-      } catch (e) {
-        showAlert('loginAlert', 'error', 'Kết nối bị gián đoạn, vui lòng thử lại.');
-      } finally {
-        if (!localStorage.getItem('rz_login_lock_until')) {
-          btn.disabled = false;
-        }
-        btn.textContent = 'Xác nhận & chọn mail';
-      }
-    }
-
-    async function getMail() {
-      if (!currentUser) return;
-      const btn = document.getElementById('btnGet');
-      btn.disabled = true; btn.textContent = 'Đang xử lý...';
-      document.getElementById('getAlert').classList.remove('show');
-      try {
-        const data = await postApi({
-          action: 'get_mail',
-          code: currentUser.code,
-          zalo: currentUser.zalo || '',
-          agreedTerms: true,
-          pool: document.getElementById('pool').value,
-          quantity: Number(document.getElementById('qty').value)
-        });
-        if (data.ok) {
-          renderStock(data.stock);
-          historyLoaded = false;
-          lastIssuedItems = data.items || [];
-          lastPoolName = formatPoolLabel(data.pool);
-          document.getElementById('resultTitle').textContent = `Đã nhận ${lastIssuedItems.length} mail (${lastPoolName})`;
-          document.getElementById('resultBody').innerHTML = lastIssuedItems.map((item, i) => `
-            <tr><td>${i + 1}</td><td>${escapeHtml(item.email)}</td><td>${escapeHtml(item.password)}</td></tr>
-          `).join('');
-          const noteEl = document.getElementById('resultNote');
-          if (data.note) { noteEl.style.display = 'block'; noteEl.textContent = data.note; }
-          else { noteEl.style.display = 'none'; }
-          const resultBox = document.getElementById('resultBox');
-          resultBox.classList.add('show');
-          resultBox.style.display = 'block';
-          showAlert('getAlert', 'success', 'Lấy mail thành công! Vui lòng lưu lại danh sách bên dưới.');
-        } else {
-          showAlert('getAlert', 'error', data.message || 'Không thể lấy mail lúc này.');
-        }
-      } catch (e) {
-        showAlert('getAlert', 'error', 'Kết nối bị gián đoạn, vui lòng thử lại.');
-      } finally {
-        btn.disabled = false; btn.textContent = 'Lấy Mail Vote';
-      }
-    }
-
-    async function loadHistory() {
-      if (!currentUser) return;
-      const alertEl = document.getElementById('histAlert');
-      const container = document.getElementById('histContainer');
-      const emptyEl = document.getElementById('histEmpty');
-      alertEl.classList.remove('show');
-      emptyEl.style.display = 'block';
-      emptyEl.textContent = 'Đang tải lịch sử nhận mail...';
-      container.style.display = 'none';
-
-      try {
-        const data = await postApi({
-          action: 'get_history',
-          code: currentUser.code
-        });
-        if (data.ok) {
-          historyLoaded = true;
-          historyItems = data.items || [];
-          document.getElementById('histTitle').textContent = `Lịch sử nhận mail (${historyItems.length})`;
-          if (historyItems.length === 0) {
-            emptyEl.textContent = 'Bạn chưa nhận mail nào trước đó.';
-            return;
-          }
-          document.getElementById('histBody').innerHTML = historyItems.map((item, i) => `
-            <tr>
-              <td>${i + 1}</td>
-              <td>
-                <div>${escapeHtml(item.email)}</div>
-                <span class="hist-meta">${escapeHtml(formatPoolLabel(item.pool))}${item.time ? ' • ' + escapeHtml(item.time) : ''}</span>
-              </td>
-              <td>${escapeHtml(item.password)}</td>
-            </tr>
-          `).join('');
-          emptyEl.style.display = 'none';
-          container.style.display = 'block';
-        } else {
-          emptyEl.textContent = 'Không thể tải lịch sử lúc này.';
-          showAlert('histAlert', 'error', data.message || 'Không thể tải lịch sử.');
-        }
-      } catch (e) {
-        emptyEl.textContent = 'Kết nối bị gián đoạn, vui lòng thử lại.';
-      }
-    }
-
-    async function reportError() {
-      const btn = document.getElementById('btnReport');
-      btn.disabled = true; btn.textContent = 'Đang gửi...';
-      document.getElementById('errAlert').classList.remove('show');
-      try {
-        const data = await postApi({
-          action: 'report_error',
-          pool: document.getElementById('errPool').value,
-          reason: document.getElementById('errReason').value,
-          emails: document.getElementById('errEmails').value
-        });
-        if (data.ok) {
-          showAlert('errAlert', 'success', data.message);
-          document.getElementById('errEmails').value = '';
-        } else {
-          showAlert('errAlert', 'error', data.message || 'Không thể gửi báo lỗi.');
-        }
-      } catch (e) {
-        showAlert('errAlert', 'error', 'Kết nối bị gián đoạn, vui lòng thử lại.');
-      } finally {
-        btn.disabled = false; btn.textContent = 'Gửi Báo Lỗi';
-      }
-    }
-
-    function copyAllMails() {
-      if (!lastIssuedItems.length) return;
-      navigator.clipboard.writeText(lastIssuedItems.map(i => `${i.email} | ${i.password}`).join('\n'))
-        .then(() => alert(`Đã copy toàn bộ ${lastIssuedItems.length} mail!`));
-    }
-
-    function downloadMailsTxt() {
-      if (!lastIssuedItems.length) return;
-      const blob = new Blob([lastIssuedItems.map(i => `${i.email} | ${i.password}`).join('\n')], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${lastPoolName.replace(/\s+/g, '_').toLowerCase()}_${lastIssuedItems.length}_mail.txt`;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    function copyHistoryMails() {
-      if (!historyItems.length) return alert('Chưa có lịch sử để copy.');
-      navigator.clipboard.writeText(historyItems.map(i => `${i.email} | ${i.password}`).join('\n'))
-        .then(() => alert(`Đã copy toàn bộ ${historyItems.length} mail trong lịch sử!`));
-    }
-
-    function downloadHistoryTxt() {
-      if (!historyItems.length) return alert('Chưa có lịch sử để tải.');
-      const blob = new Blob([historyItems.map(i => `${i.email} | ${i.password}`).join('\n')], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `lich_su_mail_${currentUser ? currentUser.code : 'rizer'}_${historyItems.length}_mail.txt`;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
-
-    const savedLock = parseInt(localStorage.getItem('rz_login_lock_until') || '0', 10);
-    if (savedLock > Date.now()) startLockCountdown(savedLock);
+    backBtn.addEventListener("click", () => {
+      screenResult.classList.add("hidden");
+      screenLogin.classList.remove("hidden");
+      loginStatus.textContent = "";
+    });
   </script>
 </body>
 </html>
