@@ -6,30 +6,33 @@
   <title>Hệ thống phát Mail Voting - RIZER</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-top: #dceeff;
-      --bg-mid: #eef7ff;
-      --bg-bottom: #f7fbff;
-      --card: #ffffff;
-      --primary: #2563eb;
-      --primary-soft: #e0f2fe;
+      --bg-paper: #fbfaf6;
+      --grid-line: rgba(148, 163, 184, 0.16);
+      --navy: #1e3a8a;
+      --navy-soft: #2b4570;
+      --baby-blue: #cfe5fb;
+      --baby-blue-light: #e6f2ff;
+      --baby-blue-border: #93c5fd;
+      --pink-start: #fbcfe8;
+      --pink-end: #f9a8d4;
+      --plum: #881337;
+      --cream: #fffdf9;
       --text: #1e293b;
       --muted: #64748b;
-      --border: #bfdbfe;
       --danger: #dc2626;
       --danger-bg: #fef2f2;
       --success: #16a34a;
       --success-bg: #f0fdf4;
-      --radius: 20px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Quicksand", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     html, body {
@@ -39,12 +42,11 @@
     }
 
     body {
-      background:
-        radial-gradient(ellipse 260px 95px at 10% 14%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 72%),
-        radial-gradient(ellipse 320px 110px at 90% 18%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 74%),
-        radial-gradient(ellipse 300px 100px at 16% 86%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0) 72%),
-        radial-gradient(ellipse 340px 120px at 88% 92%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 75%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -66,77 +68,115 @@
       max-width: 580px;
     }
 
-    /* Banner tài nguyên gọn đẹp */
+    .hidden {
+      display: none !important;
+    }
+
+    /* ========== 1. BANNER MẪU 1 (KHUNG LỆCH VẼ TAY) ========== */
     .top-banner {
-      background: linear-gradient(180deg, #2563eb 0%, #3b82f6 100%);
-      color: #fff;
+      position: relative;
       text-align: center;
-      font-weight: 800;
-      font-size: clamp(0.92rem, 3.6vw, 1.03rem);
+      font-weight: 700;
+      font-size: clamp(0.92rem, 3.6vw, 1.02rem);
       line-height: 1.45;
-      padding: 15px 16px;
-      border-radius: 14px;
-      margin-bottom: 11px;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
+      color: var(--navy);
+      padding: 16px 20px;
+      margin: 0 4px 14px;
       letter-spacing: 0.01em;
     }
 
-    /* Banner cảnh báo hồng san hô pastel, không chuông */
-    .notice-banner {
-      text-align: center;
-      background: linear-gradient(135deg, #fecdd3 0%, #fda4af 100%);
-      color: #881337;
-      border: 1px solid rgba(225, 29, 72, 0.22);
-      font-weight: 600;
-      font-size: clamp(0.84rem, 3.2vw, 0.91rem);
-      line-height: 1.48;
-      padding: 12px 16px;
-      border-radius: 14px;
-      margin-bottom: 22px;
-      box-shadow: 0 6px 16px rgba(251, 113, 133, 0.2);
+    .top-banner::before {
+      content: "";
+      position: absolute;
+      inset: 6px -2px -2px 6px;
+      background: linear-gradient(135deg, #c9e2fb 0%, #dceeff 100%);
+      border-radius: 18px 22px 16px 24px / 22px 16px 20px 18px;
+      z-index: 0;
     }
 
-    /* Khung chính viền ombre xanh - tím + mây nhỏ & sao mảnh */
+    .top-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 2.2px solid var(--navy-soft);
+      border-radius: 22px 16px 20px 18px / 18px 22px 16px 20px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .top-banner span {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ========== 2. WASHI TAPE CẢNH BÁO HỒNG PHẤN OMBRE ========== */
+    .notice-banner {
+      position: relative;
+      text-align: center;
+      background: linear-gradient(95deg, #fce7f3 0%, var(--pink-start) 45%, var(--pink-end) 100%);
+      color: var(--plum);
+      font-weight: 600;
+      font-size: clamp(0.83rem, 3.2vw, 0.9rem);
+      line-height: 1.48;
+      padding: 13px 26px;
+      margin: 0 2px 26px;
+      clip-path: polygon(
+        0% 4%, 2.5% 18%, 0.5% 35%, 2.8% 52%, 0.2% 68%, 2.4% 85%, 0.5% 100%,
+        99.5% 98%, 97.2% 84%, 99.6% 68%, 97.5% 50%, 99.8% 34%, 97.3% 16%, 99.5% 2%
+      );
+      box-shadow: 0 3px 8px rgba(136, 19, 55, 0.08);
+    }
+
+    .notice-banner strong {
+      font-weight: 700;
+    }
+
+    /* ========== 3. KHUNG CHÍNH KẸP GIẤY (SCRAPBOOK) ========== */
     .card-wrap {
       position: relative;
-      border-radius: var(--radius);
-      padding: 2.5px;
-      background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 48%, #4f46e5 100%);
-      box-shadow: 0 14px 32px rgba(59, 130, 246, 0.16);
+      margin-top: 8px;
+      padding: 0 4px;
     }
 
-    .card-cloud {
+    .card-wrap::before {
+      content: "";
       position: absolute;
-      top: -17px;
-      right: 22px;
-      width: 96px;
-      height: 24px;
-      pointer-events: none;
-      z-index: 3;
+      inset: 4px -2px -6px 6px;
+      background: #f1f5f9;
+      border: 2px solid var(--navy-soft);
+      border-radius: 10px 14px 12px 10px;
+      transform: rotate(1deg);
+      z-index: 0;
     }
 
-    .card-sparkle-l,
-    .card-sparkle-r {
+    .paperclip-svg {
       position: absolute;
-      pointer-events: none;
+      top: -26px;
+      left: 18px;
+      width: 34px;
+      height: 58px;
       z-index: 3;
+      pointer-events: none;
+      transform: rotate(-8deg);
     }
-    .card-sparkle-l { top: 82px; left: -14px; width: 24px; height: 24px; }
-    .card-sparkle-r { bottom: 62px; right: -14px; width: 24px; height: 24px; }
 
     .card {
-      background: var(--card);
-      border-radius: calc(var(--radius) - 2.5px);
-      padding: 20px 18px;
       position: relative;
       z-index: 1;
+      background: var(--cream);
+      border: 2.2px solid var(--navy-soft);
+      border-radius: 12px 10px 14px 11px;
+      padding: 26px 18px 22px;
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.06);
     }
 
+    /* ========== CHUYỂN CHẾ ĐỘ (24H / VV) ========== */
     .mode-switch {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
-      background: #e6f0ff;
+      background: var(--baby-blue-light);
+      border: 1.5px solid #bfdbfe;
       padding: 5px;
       border-radius: 13px;
       margin-bottom: 18px;
@@ -145,49 +185,73 @@
     .mode-btn {
       border: none;
       background: transparent;
-      color: #475569;
+      color: var(--muted);
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       line-height: 1.3;
-      padding: 11px 8px;
+      padding: 10px 8px;
       border-radius: 10px;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
     .mode-btn.active {
-      background: #fff;
-      color: var(--primary);
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.14);
+      background: #ffffff;
+      color: var(--navy);
+      border: 1.5px solid var(--baby-blue-border);
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.08);
     }
 
-    .form-group { margin-bottom: 15px; }
-    label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 7px; color: #1e293b; }
+    /* ========== FORM INPUT ========== */
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+      color: var(--navy-soft);
+    }
 
     input, select, textarea {
       width: 100%;
-      padding: 11.5px 14px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 11px;
-      font-size: 0.94rem;
+      padding: 11px 14px;
+      border: 1.8px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 0.93rem;
+      font-weight: 600;
       color: var(--text);
-      background: #fff;
+      background: #ffffff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
+
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.35);
     }
-    textarea { min-height: 110px; resize: vertical; }
 
-    .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
 
     .code-input {
       text-transform: uppercase;
       letter-spacing: 0.12em;
       font-weight: 700;
       text-align: center;
-      font-size: 1.02rem;
+      font-size: 1rem;
     }
+
     .code-input::placeholder {
       text-transform: none;
       letter-spacing: 0.02em;
@@ -199,193 +263,385 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       line-height: 1.48;
       color: #334155;
       cursor: pointer;
       margin-bottom: 18px;
-      font-weight: 500;
+      font-weight: 600;
     }
+
     .terms-row input[type="checkbox"] {
       width: 18px;
       height: 18px;
       margin-top: 2px;
       flex: 0 0 auto;
-      accent-color: #2563eb;
+      accent-color: var(--navy);
       cursor: pointer;
     }
 
+    /* ========== 4. NÚT BẤM 2 ĐINH TÁN ========== */
     .btn {
+      position: relative;
       width: 100%;
-      border: none;
-      background: linear-gradient(180deg, #2563eb 0%, #3b82f6 100%);
-      color: #fff;
+      font-size: 0.95rem;
       font-weight: 700;
-      font-size: 0.96rem;
-      padding: 13px;
-      border-radius: 12px;
+      color: var(--navy);
+      background: linear-gradient(180deg, #e0effe 0%, #c6e0fa 100%);
+      border: 2px solid var(--navy-soft);
+      border-radius: 999px;
+      padding: 12px 34px;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
+      box-shadow: 0 4px 0 #7da8d6, 0 5px 10px rgba(30, 58, 138, 0.12);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
     }
-    .btn:hover { filter: brightness(1.04); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; box-shadow: none; }
 
-    .alert { margin-top: 12px; padding: 12px 14px; border-radius: 10px; font-size: 0.88rem; line-height: 1.45; display: none; }
+    .btn::before,
+    .btn::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #93c5fd;
+      border: 1.5px solid var(--navy-soft);
+    }
+
+    .btn::before { left: 14px; }
+    .btn::after { right: 14px; }
+
+    .btn:hover {
+      background: linear-gradient(180deg, #d6ebfe 0%, #b9daf9 100%);
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #7da8d6, 0 2px 4px rgba(30, 58, 138, 0.12);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      box-shadow: 0 2px 0 #94a3b8;
+    }
+
+    /* ========== CẢNH BÁO / TRẠNG THÁI ========== */
+    .alert {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.45;
+      display: none;
+    }
+
     .alert.show { display: block; }
-    .alert.error { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
-    .alert.success { background: var(--success-bg); color: var(--success); border: 1px solid #bbf7d0; }
+    .alert.error { background: var(--danger-bg); color: var(--danger); border: 1.5px solid #fecaca; }
+    .alert.success { background: var(--success-bg); color: var(--success); border: 1.5px solid #bbf7d0; }
 
+    /* ========== THANH THÔNG TIN USER & STOCK (MÀN HÌNH 2) ========== */
     .user-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1.5px solid #bfdbfe;
+      background: var(--cream);
+      border: 1.8px solid var(--navy-soft);
       border-radius: 14px;
       padding: 10px 14px;
       margin-bottom: 12px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
-    .user-bar-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+    .user-bar-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
     .user-code-badge {
-      background: linear-gradient(135deg, #2563eb, #4f46e5);
-      color: #fff;
-      font-weight: 800;
-      padding: 3px 10px;
+      background: var(--baby-blue);
+      color: var(--navy);
+      border: 1.5px solid var(--navy-soft);
+      font-weight: 700;
+      padding: 2px 10px;
       border-radius: 999px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
     }
+
     .btn-refresh {
-      background: #e0f2fe;
-      color: #1d4ed8;
-      border: 1px solid #bae6fd;
+      background: var(--baby-blue-light);
+      color: var(--navy);
+      border: 1.5px solid var(--baby-blue-border);
       padding: 6px 11px;
       border-radius: 9px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
+
     .btn-logout {
-      background: #fff;
+      background: #ffffff;
       color: #475569;
-      border: 1px solid #cbd5e1;
+      border: 1.5px solid #cbd5e1;
       padding: 6px 11px;
       border-radius: 9px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .stock-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-    .stock-item {
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid #bfdbfe;
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.83rem;
-      gap: 6px;
-    }
-    .stock-count { font-weight: 700; color: #1d4ed8; background: #e0f2fe; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; flex: 0 0 auto; }
-    .stock-count.empty { color: var(--danger); background: var(--danger-bg); }
-
-    .tabs { display: flex; gap: 6px; background: #e2eeff; padding: 5px; border-radius: 999px; margin-bottom: 14px; }
-    .tab-btn { flex: 1; border: none; background: transparent; color: #334155; font-weight: 700; font-size: 0.86rem; padding: 10px 6px; border-radius: 999px; cursor: pointer; }
-    .tab-btn.active { background: #fff; color: var(--primary); box-shadow: 0 2px 8px rgba(37, 99, 235, 0.16); }
-
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    .result-box { margin-top: 18px; display: none; }
-    .result-box.show { display: block !important; }
-    .result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
-    .result-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-outline { background: var(--primary-soft); color: var(--primary); border: 1px solid #bae6fd; padding: 7px 12px; font-size: 0.84rem; font-weight: 600; border-radius: 8px; cursor: pointer; }
-    .btn-txt { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
-
-    .mail-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; table-layout: fixed; }
-    th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid #e2e8f0; word-break: break-all; }
-    th { background: #eff6ff; color: #1e40af; font-weight: 700; }
-    tr:last-child td { border-bottom: none; }
-
-    .hist-meta { font-size: 0.74rem; color: var(--muted); display: block; margin-top: 2px; }
-    .hist-empty { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 18px 10px; }
-    .note-warning { margin-top: 10px; font-size: 0.85rem; color: #b45309; background: #fffbeb; border: 1px solid #fde68a; padding: 8px 12px; border-radius: 8px; }
-
-    .footer-support {
-      text-align: center;
-      font-size: 0.8rem;
-      color: #64748b;
-      margin-top: 18px;
-      line-height: 1.5;
-    }
-
-    /* Luôn xếp 2 nút nằm ngang cạnh nhau 50/50 trên cả Web & Mobile */
-    .footer-links {
+    .stock-bar {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 12px;
     }
 
+    .stock-item {
+      background: var(--cream);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      gap: 6px;
+    }
+
+    .stock-count {
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--baby-blue-light);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      flex: 0 0 auto;
+    }
+
+    .stock-count.empty {
+      color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    /* ========== TABS MÀN HÌNH 2 ========== */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--baby-blue-light);
+      border: 1.5px solid #bfdbfe;
+      padding: 5px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 9px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1.5px solid var(--baby-blue-border);
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.08);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ========== BẢNG KẾT QUẢ & LỊCH SỬ ========== */
+    .result-box {
+      margin-top: 18px;
+      display: none;
+    }
+
+    .result-box.show { display: block !important; }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .result-header h3 {
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      background: var(--baby-blue-light);
+      color: var(--navy);
+      border: 1.5px solid var(--baby-blue-border);
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-txt {
+      background: #f0fdf4;
+      color: #15803d;
+      border: 1.5px solid #bbf7d0;
+    }
+
+    .mail-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      table-layout: fixed;
+    }
+
+    th, td {
+      padding: 9px 8px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      word-break: break-all;
+    }
+
+    th {
+      background: #eff6ff;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .hist-meta {
+      font-size: 0.73rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hist-empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 18px 10px;
+    }
+
+    .note-warning {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: #b45309;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    /* ========== FOOTER 2 NÚT TRACKER (2 ĐINH TÁN) ========== */
+    .footer-support {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 22px;
+      line-height: 1.5;
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
     .footer-pill {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 4px;
-      padding: 9px 10px;
+      padding: 9px 20px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1.5px solid #93c5fd;
-      color: #1e3a8a;
-      font-size: clamp(0.7rem, 2.9vw, 0.82rem);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.8px solid var(--navy-soft);
+      color: var(--navy);
+      font-size: clamp(0.68rem, 2.7vw, 0.78rem);
       font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.12);
-      backdrop-filter: blur(6px);
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 3px 0 #93c5fd;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
     }
 
+    .footer-pill::before,
+    .footer-pill::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 50%;
+      background: #bfdbfe;
+      border: 1.4px solid var(--navy-soft);
+    }
+
+    .footer-pill::before { left: 8px; }
+    .footer-pill::after { right: 8px; }
+
     .footer-pill:hover {
-      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
-      border-color: transparent;
-      color: #fff;
-      transform: translateY(-1px);
-      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.24);
+      background: var(--baby-blue-light);
+    }
+
+    .footer-pill:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #93c5fd;
     }
 
     .footer-pill svg {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       flex: 0 0 auto;
     }
-
-    .hidden { display: none !important; }
 
     @media (max-width: 480px) {
       body { padding: 18px 12px 32px; justify-content: flex-start; }
       .row-2 { grid-template-columns: 1fr; }
-      .card { padding: 18px 15px; }
-      .card-sparkle-l { left: -9px; width: 20px; height: 20px; }
-      .card-sparkle-r { right: -9px; width: 20px; height: 20px; }
-      .card-cloud { right: 16px; width: 82px; top: -15px; }
+      .card { padding: 22px 15px 18px; }
       .mode-btn { font-size: 0.82rem; padding: 10px 6px; }
     }
 
     @media (max-width: 420px) {
-      .footer-links {
-        gap: 6px;
-      }
+      .footer-links { gap: 7px; }
       .footer-pill {
-        padding: 8px 6px;
-        gap: 3px;
-        font-size: clamp(0.66rem, 2.85vw, 0.76rem);
+        padding: 8px 16px;
+        font-size: clamp(0.64rem, 2.6vw, 0.74rem);
       }
     }
   </style>
@@ -393,25 +649,20 @@
 <body>
   <div class="container" id="mainContainer">
     <div class="top-banner">
-      ĐÂY LÀ TÀI NGUYÊN CỦA RIZER CHỈ PHỤC VỤ<br />VOTE CHO UPRIZE
+      <span>ĐÂY LÀ TÀI NGUYÊN CỦA RIZER CHỈ PHỤC VỤ<br />VOTE CHO UPRIZE</span>
     </div>
 
     <div class="notice-banner">
       Hãy liên hệ <strong>'earsonuprize'</strong> hoặc <strong>'banhcanhbotnang'</strong><br />
-      để nhận mã và sử dụng web
+      để nhận mail và sử dụng web
     </div>
 
     <!-- MÀN HÌNH 1: CHỌN PHÂN LOẠI & XÁC THỰC -->
     <div id="authScreen">
       <div class="card-wrap">
-        <svg class="card-cloud" viewBox="0 0 120 30" fill="none" aria-hidden="true">
-          <path d="M12 28C12 20 18 16 26 17C30 8 44 5 54 13C62 7 76 9 81 17C92 15 104 20 106 28" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" fill="#ffffff"/>
-        </svg>
-        <svg class="card-sparkle-l" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <path d="M14 2C15.5 9.5 18.5 12.5 26 14C18.5 15.5 15.5 18.5 14 26C12.5 18.5 9.5 15.5 2 14C9.5 12.5 12.5 9.5 14 2Z" fill="#ffffff" stroke="#93c5fd" stroke-width="1.6" stroke-linejoin="round"/>
-        </svg>
-        <svg class="card-sparkle-r" viewBox="0 0 34 34" fill="none" aria-hidden="true">
-          <path d="M16 3C17.6 10.6 20.6 13.6 28.2 15.2C20.6 16.8 17.6 19.8 16 27.4C14.4 19.8 11.4 16.8 3.8 15.2C11.4 13.6 14.4 10.6 16 3Z" fill="#ffffff" stroke="#818cf8" stroke-width="1.6" stroke-linejoin="round"/>
+        <svg class="paperclip-svg" viewBox="0 0 36 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 18V46C12 52.6274 17.3726 58 24 58C30.6274 58 34 52.6274 34 46V12C34 6.47715 29.5228 2 24 2C18.4772 2 14 6.47715 14 12V42C14 45.3137 16.6863 48 20 48C23.3137 48 26 45.3137 26 42V18"
+            stroke="#2b4570" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
 
         <div class="card">
@@ -468,6 +719,11 @@
       </div>
 
       <div class="card-wrap">
+        <svg class="paperclip-svg" viewBox="0 0 36 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 18V46C12 52.6274 17.3726 58 24 58C30.6274 58 34 52.6274 34 46V12C34 6.47715 29.5228 2 24 2C18.4772 2 14 6.47715 14 12V42C14 45.3137 16.6863 48 20 48C23.3137 48 26 45.3137 26 42V18"
+            stroke="#2b4570" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+
         <div class="card">
           <div class="tab-panel active" id="tab-get">
             <div class="row-2">
