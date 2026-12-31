@@ -869,6 +869,7 @@
     let historyItems = [];
     let historyLoaded = false;
     let lockTimer = null;
+    let activeLockKey = 'rz_login_lock_until';
 
     function selectMode(mode) {
       selectedMode = mode;
@@ -876,6 +877,7 @@
       document.getElementById('modeVvBtn').classList.toggle('active', mode === 'vv');
       document.getElementById('zaloFieldGroup').classList.toggle('hidden', mode !== 'vv');
       document.getElementById('loginAlert').classList.remove('show');
+      syncLockForCurrentInput();
     }
 
     function formatPoolLabel(name) {
@@ -891,6 +893,11 @@
         localStorage.setItem('rz_client_id', id);
       }
       return id;
+    }
+
+    function getLockKey(code) {
+      const cleanCode = String(code || '').trim().toUpperCase();
+      return cleanCode ? `rz_login_lock_until_${selectedMode}_${cleanCode}` : 'rz_login_lock_until';
     }
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -943,7 +950,9 @@
       try {
         const sep = API_URL.indexOf('?') === -1 ? '?' : '&';
         const res = await fetch(`${API_URL}${sep}action=init&_t=${Date.now()}`);
-        const data = await res.json();
+        const text = await res.text();
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = JSON.parse(text);
         if (data && data.ok && data.stock) {
           renderStock(data.stock);
         }
@@ -960,17 +969,18 @@
       }
     }
 
-    function startLockCountdown(untilMs) {
+    function startLockCountdown(untilMs, key) {
       const btn = document.getElementById('btnLogin');
       const alertEl = document.getElementById('loginAlert');
+      activeLockKey = key || getLockKey(document.getElementById('loginCode').value);
       if (lockTimer) clearInterval(lockTimer);
-      localStorage.setItem('rz_login_lock_until', String(untilMs));
+      localStorage.setItem(activeLockKey, String(untilMs));
 
       const tick = () => {
         const leftSec = Math.ceil((untilMs - Date.now()) / 1000);
         if (leftSec <= 0) {
           clearInterval(lockTimer);
-          localStorage.removeItem('rz_login_lock_until');
+          localStorage.removeItem(activeLockKey);
           btn.disabled = false;
           alertEl.classList.remove('show');
           return;
@@ -984,6 +994,18 @@
       };
       tick();
       lockTimer = setInterval(tick, 1000);
+    }
+
+    function syncLockForCurrentInput() {
+      const key = getLockKey(document.getElementById('loginCode').value);
+      const savedLock = parseInt(localStorage.getItem(key) || '0', 10);
+      if (savedLock > Date.now()) {
+        startLockCountdown(savedLock, key);
+      } else if (lockTimer) {
+        clearInterval(lockTimer);
+        lockTimer = null;
+        document.getElementById('btnLogin').disabled = false;
+      }
     }
 
     function resetAppViews() {
@@ -1062,6 +1084,7 @@
       document.getElementById('agreeTerms').checked = false;
       document.getElementById('appScreen').classList.add('hidden');
       document.getElementById('authScreen').classList.remove('hidden');
+      syncLockForCurrentInput();
     }
 
     async function postApi(payload) {
@@ -1070,13 +1093,16 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
-      return await res.json();
+      const text = await res.text();
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return JSON.parse(text);
     }
 
     async function doLogin() {
       const code = document.getElementById('loginCode').value.trim().toUpperCase();
       const zalo = document.getElementById('zaloInput').value.trim();
       const agreed = document.getElementById('agreeTerms').checked;
+      const lockKey = getLockKey(code);
 
       document.getElementById('loginAlert').classList.remove('show');
       if (selectedMode === 'vv' && !zalo) {
@@ -1104,18 +1130,20 @@
           clientId: getClientId()
         });
         if (data.ok) {
+          localStorage.removeItem(lockKey);
           data.zalo = zalo;
           data.agreedTerms = true;
           enterApp(data);
         } else if (data.lockedUntil) {
-          startLockCountdown(data.lockedUntil);
+          startLockCountdown(data.lockedUntil, lockKey);
         } else {
           showAlert('loginAlert', 'error', data.message || 'Mã không đúng.');
         }
       } catch (e) {
         showAlert('loginAlert', 'error', 'Kết nối bị gián đoạn, vui lòng thử lại.');
       } finally {
-        if (!localStorage.getItem('rz_login_lock_until')) {
+        const curLock = parseInt(localStorage.getItem(lockKey) || '0', 10);
+        if (!(curLock > Date.now())) {
           btn.disabled = false;
         }
         btn.textContent = 'Xác nhận & chọn mail';
@@ -1268,8 +1296,11 @@
       return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
-    const savedLock = parseInt(localStorage.getItem('rz_login_lock_until') || '0', 10);
-    if (savedLock > Date.now()) startLockCountdown(savedLock);
+    document.getElementById('loginCode').addEventListener('input', syncLockForCurrentInput);
+
+    const legacyLock = parseInt(localStorage.getItem('rz_login_lock_until') || '0', 10);
+    if (legacyLock > Date.now()) startLockCountdown(legacyLock, 'rz_login_lock_until');
+    else syncLockForCurrentInput();
   </script>
 </body>
 </html>
