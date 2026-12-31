@@ -722,10 +722,10 @@
       </div>
 
       <div class="stock-bar">
-        <div class="stock-item"><span>Mail 24h</span><span class="stock-count" id="st-24h">...</span></div>
-        <div class="stock-item"><span>Mail 1 lần</span><span class="stock-count" id="st-1lan">...</span></div>
-        <div class="stock-item"><span>Mail vĩnh viễn (group vote)</span><span class="stock-count" id="st-vv">...</span></div>
-        <div class="stock-item"><span>Mail 7 ngày (group vote)</span><span class="stock-count" id="st-7ngay">...</span></div>
+        <div class="stock-item" id="st-item-24h"><span>Mail 24h</span><span class="stock-count" id="st-24h">...</span></div>
+        <div class="stock-item" id="st-item-1lan"><span>Mail 1 lần</span><span class="stock-count" id="st-1lan">...</span></div>
+        <div class="stock-item" id="st-item-vv"><span>Mail vĩnh viễn (group vote)</span><span class="stock-count" id="st-vv">...</span></div>
+        <div class="stock-item" id="st-item-7ngay"><span>Mail 7 ngày (group vote)</span><span class="stock-count" id="st-7ngay">...</span></div>
       </div>
 
       <div class="tabs">
@@ -1066,11 +1066,20 @@
 
       const poolSel = document.getElementById('pool');
       const qtySel = document.getElementById('qty');
-      if (user.role === 'vv') {
+      const errPoolSel = document.getElementById('errPool');
+      const isVv = user.role === 'vv';
+
+      document.getElementById('st-item-24h').classList.toggle('hidden', isVv);
+      document.getElementById('st-item-1lan').classList.toggle('hidden', isVv);
+      document.getElementById('st-item-vv').classList.toggle('hidden', !isVv);
+      document.getElementById('st-item-7ngay').classList.toggle('hidden', !isVv);
+
+      if (isVv) {
         poolSel.innerHTML = `
           <option value="Mail VV (grp vote)">Mail vĩnh viễn (group vote)</option>
           <option value="Mail 7 ngày (grp vote)">Mail 7 ngày (group vote)</option>
         `;
+        errPoolSel.innerHTML = poolSel.innerHTML;
         qtySel.innerHTML = `
           <option value="10">10 mail</option>
           <option value="20">20 mail</option>
@@ -1081,6 +1090,7 @@
           <option value="Mail 24h">Mail 24h</option>
           <option value="Mail 1 lần">Mail 1 lần</option>
         `;
+        errPoolSel.innerHTML = poolSel.innerHTML;
         qtySel.innerHTML = `
           <option value="5" selected>5 mail</option>
           <option value="10">10 mail</option>
@@ -1269,6 +1279,8 @@
       try {
         const data = await postApi({
           action: 'report_error',
+          code: currentUser ? currentUser.code : '',
+          zalo: currentUser ? (currentUser.zalo || '') : '',
           pool: document.getElementById('errPool').value,
           reason: document.getElementById('errReason').value,
           emails: document.getElementById('errEmails').value
